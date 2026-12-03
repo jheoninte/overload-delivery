@@ -1,0 +1,356 @@
+{
+  "policy": "round(70% of cargo count), all possible surviving values bounded, first clear only; no physics/skill success assumption",
+  "rows": [
+    {
+      "stage": 1,
+      "baseReward": 30,
+      "cargo": [
+        "box",
+        "box",
+        "box",
+        "box"
+      ],
+      "safeCount": 3,
+      "safeMin": 126,
+      "safeMax": 126,
+      "full": 204,
+      "doubled": 408,
+      "cumulativeSafeMin": 126,
+      "cumulativeSafeMax": 126,
+      "cumulativeFull": 204
+    },
+    {
+      "stage": 2,
+      "baseReward": 35,
+      "cargo": [
+        "box",
+        "box",
+        "box",
+        "box",
+        "box"
+      ],
+      "safeCount": 4,
+      "safeMin": 238,
+      "safeMax": 238,
+      "full": 350,
+      "doubled": 700,
+      "cumulativeSafeMin": 364,
+      "cumulativeSafeMax": 364,
+      "cumulativeFull": 554
+    },
+    {
+      "stage": 3,
+      "baseReward": 45,
+      "cargo": [
+        "box",
+        "box",
+        "box",
+        "box",
+        "safe"
+      ],
+      "safeCount": 4,
+      "safeMin": 306,
+      "safeMax": 344,
+      "full": 495,
+      "doubled": 990,
+      "cumulativeSafeMin": 670,
+      "cumulativeSafeMax": 708,
+      "cumulativeFull": 1049
+    },
+    {
+      "stage": 4,
+      "baseReward": 55,
+      "cargo": [
+        "box",
+        "box",
+        "box",
+        "box",
+        "glass",
+        "glass"
+      ],
+      "safeCount": 4,
+      "safeMin": 374,
+      "safeMax": 561,
+      "full": 1012,
+      "doubled": 2024,
+      "cumulativeSafeMin": 1044,
+      "cumulativeSafeMax": 1269,
+      "cumulativeFull": 2061
+    },
+    {
+      "stage": 5,
+      "baseReward": 75,
+      "cargo": [
+        "box",
+        "box",
+        "box",
+        "safe",
+        "safe"
+      ],
+      "safeCount": 4,
+      "safeMin": 574,
+      "safeMax": 638,
+      "full": 900,
+      "doubled": 1800,
+      "cumulativeSafeMin": 1618,
+      "cumulativeSafeMax": 1907,
+      "cumulativeFull": 2961
+    },
+    {
+      "stage": 6,
+      "baseReward": 95,
+      "cargo": [
+        "box",
+        "box",
+        "box",
+        "barrel",
+        "barrel"
+      ],
+      "safeCount": 4,
+      "safeMin": 694,
+      "safeMax": 743,
+      "full": 1064,
+      "doubled": 2128,
+      "cumulativeSafeMin": 2312,
+      "cumulativeSafeMax": 2650,
+      "cumulativeFull": 4025
+    },
+    {
+      "stage": 7,
+      "baseReward": 105,
+      "cargo": [
+        "box",
+        "box",
+        "box",
+        "box",
+        "glass",
+        "glass",
+        "safe"
+      ],
+      "safeCount": 5,
+      "safeMin": 1155,
+      "safeMax": 1575,
+      "full": 2594,
+      "doubled": 5188,
+      "cumulativeSafeMin": 3467,
+      "cumulativeSafeMax": 4225,
+      "cumulativeFull": 6619
+    },
+    {
+      "stage": 8,
+      "baseReward": 145,
+      "cargo": [
+        "appliance",
+        "box",
+        "box",
+        "box",
+        "box"
+      ],
+      "safeCount": 4,
+      "safeMin": 986,
+      "safeMax": 1134,
+      "full": 1624,
+      "doubled": 3248,
+      "cumulativeSafeMin": 4453,
+      "cumulativeSafeMax": 5359,
+      "cumulativeFull": 8243
+    },
+    {
+      "stage": 9,
+      "baseReward": 155,
+      "cargo": [
+        "box",
+        "box",
+        "box",
+        "barrel",
+        "barrel",
+        "glass",
+        "glass"
+      ],
+      "safeCount": 5,
+      "safeMin": 1736,
+      "safeMax": 2356,
+      "full": 3869,
+      "doubled": 7738,
+      "cumulativeSafeMin": 6189,
+      "cumulativeSafeMax": 7715,
+      "cumulativeFull": 12112
+    },
+    {
+      "stage": 10,
+      "baseReward": 190,
+      "cargo": [
+        "safe",
+        "safe",
+        "box",
+        "box",
+        "box",
+        "box",
+        "glass"
+      ],
+      "safeCount": 5,
+      "safeMin": 2090,
+      "safeMax": 2660,
+      "full": 4446,
+      "doubled": 8892,
+      "cumulativeSafeMin": 8279,
+      "cumulativeSafeMax": 10375,
+      "cumulativeFull": 16558
+    },
+    {
+      "stage": 11,
+      "baseReward": 250,
+      "cargo": [
+        "appliance",
+        "barrel",
+        "barrel",
+        "box",
+        "box",
+        "box"
+      ],
+      "safeCount": 4,
+      "safeMin": 1828,
+      "safeMax": 2210,
+      "full": 4140,
+      "doubled": 8280,
+      "cumulativeSafeMin": 10107,
+      "cumulativeSafeMax": 12585,
+      "cumulativeFull": 20698
+    },
+    {
+      "stage": 12,
+      "baseReward": 240,
+      "cargo": [
+        "glass",
+        "glass",
+        "glass",
+        "glass",
+        "glass",
+        "box",
+        "box"
+      ],
+      "safeCount": 5,
+      "safeMin": 3840,
+      "safeMax": 4800,
+      "full": 7488,
+      "doubled": 14976,
+      "cumulativeSafeMin": 13947,
+      "cumulativeSafeMax": 17385,
+      "cumulativeFull": 28186
+    },
+    {
+      "stage": 13,
+      "baseReward": 290,
+      "cargo": [
+        "appliance",
+        "appliance",
+        "safe",
+        "safe",
+        "box",
+        "box",
+        "box"
+      ],
+      "safeCount": 5,
+      "safeMin": 3480,
+      "safeMax": 4176,
+      "full": 6937,
+      "doubled": 13874,
+      "cumulativeSafeMin": 17427,
+      "cumulativeSafeMax": 21561,
+      "cumulativeFull": 35123
+    },
+    {
+      "stage": 14,
+      "baseReward": 340,
+      "cargo": [
+        "box",
+        "box",
+        "safe",
+        "glass",
+        "glass",
+        "barrel",
+        "barrel",
+        "appliance"
+      ],
+      "safeCount": 6,
+      "safeMin": 6021,
+      "safeMax": 7585,
+      "full": 11934,
+      "doubled": 23868,
+      "cumulativeSafeMin": 23448,
+      "cumulativeSafeMax": 29146,
+      "cumulativeFull": 47057
+    },
+    {
+      "stage": 15,
+      "baseReward": 420,
+      "cargo": [
+        "box",
+        "box",
+        "safe",
+        "safe",
+        "glass",
+        "barrel",
+        "appliance",
+        "appliance",
+        "vip"
+      ],
+      "safeCount": 6,
+      "safeMin": 7631,
+      "safeMax": 10819,
+      "full": 18270,
+      "doubled": 36540,
+      "cumulativeSafeMin": 31079,
+      "cumulativeSafeMax": 39965,
+      "cumulativeFull": 65327
+    }
+  ],
+  "costs": [
+    {
+      "level": 1,
+      "allStats": 0
+    },
+    {
+      "level": 2,
+      "allStats": 400
+    },
+    {
+      "level": 3,
+      "allStats": 1280
+    },
+    {
+      "level": 4,
+      "allStats": 2960
+    },
+    {
+      "level": 5,
+      "allStats": 5960
+    },
+    {
+      "level": 6,
+      "allStats": 10960
+    },
+    {
+      "level": 7,
+      "allStats": 18960
+    },
+    {
+      "level": 8,
+      "allStats": 31760
+    },
+    {
+      "level": 9,
+      "allStats": 51760
+    },
+    {
+      "level": 10,
+      "allStats": 82960
+    }
+  ],
+  "totals": {
+    "safeMin": 31079,
+    "safeMax": 39965,
+    "full": 65327,
+    "doubled": 130654
+  }
+}

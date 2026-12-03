@@ -1,0 +1,27 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+__pycache__/
+*.tsbuildinfo
+.oil-ui/
+
+.wrangler/
+.dev.vars
+
+# Local environment and signing credentials
+.env
+.env.*
+!.env.example
+*.p12
+*.p8
+*.mobileprovision
+*.keychain
+*.keychain-db
+
+# Native build output and per-developer Xcode state
+ios/**/build/
+ios/**/DerivedData/
+ios/**/xcuserdata/
+*.xcuserstate
+.DS_Store

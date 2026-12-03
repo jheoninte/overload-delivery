@@ -1,0 +1,91 @@
+{
+  "url": "http://127.0.0.1:5189",
+  "bytes": 981998,
+  "below5MB": true,
+  "checks": [
+    {
+      "language": "en",
+      "debugHidden": true,
+      "probeAbsent": true,
+      "overflow": false,
+      "go": "Load a parcel",
+      "renderer": true,
+      "savedLanguage": "fr",
+      "errors": [],
+      "external": [],
+      "ok": true
+    },
+    {
+      "language": "fr",
+      "debugHidden": true,
+      "probeAbsent": true,
+      "overflow": false,
+      "go": "Chargez un colis",
+      "renderer": true,
+      "savedLanguage": "en",
+      "errors": [],
+      "external": [],
+      "ok": true
+    },
+    {
+      "language": "it",
+      "debugHidden": true,
+      "probeAbsent": true,
+      "overflow": false,
+      "go": "Carica un pacco",
+      "renderer": true,
+      "savedLanguage": "en",
+      "errors": [],
+      "external": [],
+      "ok": true
+    },
+    {
+      "language": "de",
+      "debugHidden": true,
+      "probeAbsent": true,
+      "overflow": false,
+      "go": "Ein Paket aufladen",
+      "renderer": true,
+      "savedLanguage": "en",
+      "errors": [],
+      "external": [],
+      "ok": true
+    },
+    {
+      "language": "es",
+      "debugHidden": true,
+      "probeAbsent": true,
+      "overflow": false,
+      "go": "Carga un paquete",
+      "renderer": true,
+      "savedLanguage": "en",
+      "errors": [],
+      "external": [],
+      "ok": true
+    },
+    {
+      "language": "tr",
+      "debugHidden": true,
+      "probeAbsent": true,
+      "overflow": false,
+      "go": "Bir paket yükle",
+      "renderer": true,
+      "savedLanguage": "en",
+      "errors": [],
+      "external": [],
+      "ok": true
+    },
+    {
+      "language": "ko",
+      "debugHidden": true,
+      "probeAbsent": true,
+      "overflow": false,
+      "go": "화물을 실어주세요",
+      "renderer": true,
+      "savedLanguage": "en",
+      "errors": [],
+      "external": [],
+      "ok": true
+    }
+  ]
+}

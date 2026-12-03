@@ -1,0 +1,484 @@
+{
+  "cases": {
+    "box": {
+      "rms": 0.0028247617164090058,
+      "peak": 0.036674465984106064,
+      "crossingHz": 25.454545454545453,
+      "throttled": true,
+      "snapshot": {
+        "context": "running",
+        "enabled": true,
+        "muted": false,
+        "engineActive": false,
+        "engineHz": 0,
+        "voices": 0,
+        "maxVoices": 2,
+        "played": {
+          "impact": 1,
+          "shatter": 0,
+          "combo": 0,
+          "rewind": 0
+        },
+        "impacts": {
+          "box": 1,
+          "safe": 0,
+          "glass": 0,
+          "barrel": 0,
+          "appliance": 0
+        },
+        "noiseBytes": 96000
+      },
+      "pcm": []
+    },
+    "safe": {
+      "rms": 0.010817807690010232,
+      "peak": 0.057090386748313904,
+      "crossingHz": 87.27272727272727,
+      "throttled": true,
+      "snapshot": {
+        "context": "running",
+        "enabled": true,
+        "muted": false,
+        "engineActive": false,
+        "engineHz": 0,
+        "voices": 0,
+        "maxVoices": 2,
+        "played": {
+          "impact": 1,
+          "shatter": 0,
+          "combo": 0,
+          "rewind": 0
+        },
+        "impacts": {
+          "box": 0,
+          "safe": 1,
+          "glass": 0,
+          "barrel": 0,
+          "appliance": 0
+        },
+        "noiseBytes": 96000
+      },
+      "pcm": []
+    },
+    "glass": {
+      "rms": 0.0032766094520458406,
+      "peak": 0.02383197471499443,
+      "crossingHz": 1665.4545454545455,
+      "throttled": true,
+      "snapshot": {
+        "context": "running",
+        "enabled": true,
+        "muted": false,
+        "engineActive": false,
+        "engineHz": 0,
+        "voices": 0,
+        "maxVoices": 3,
+        "played": {
+          "impact": 1,
+          "shatter": 0,
+          "combo": 0,
+          "rewind": 0
+        },
+        "impacts": {
+          "box": 0,
+          "safe": 0,
+          "glass": 1,
+          "barrel": 0,
+          "appliance": 0
+        },
+        "noiseBytes": 96000
+      },
+      "pcm": []
+    },
+    "barrel": {
+      "rms": 0.010853238613315795,
+      "peak": 0.056052833795547485,
+      "crossingHz": 76.36363636363636,
+      "throttled": true,
+      "snapshot": {
+        "context": "running",
+        "enabled": true,
+        "muted": false,
+        "engineActive": false,
+        "engineHz": 0,
+        "voices": 0,
+        "maxVoices": 2,
+        "played": {
+          "impact": 1,
+          "shatter": 0,
+          "combo": 0,
+          "rewind": 0
+        },
+        "impacts": {
+          "box": 0,
+          "safe": 0,
+          "glass": 0,
+          "barrel": 1,
+          "appliance": 0
+        },
+        "noiseBytes": 96000
+      },
+      "pcm": []
+    },
+    "appliance": {
+      "rms": 0.0027286399559865926,
+      "peak": 0.03765982389450073,
+      "crossingHz": 29.09090909090909,
+      "throttled": true,
+      "snapshot": {
+        "context": "running",
+        "enabled": true,
+        "muted": false,
+        "engineActive": false,
+        "engineHz": 0,
+        "voices": 0,
+        "maxVoices": 2,
+        "played": {
+          "impact": 1,
+          "shatter": 0,
+          "combo": 0,
+          "rewind": 0
+        },
+        "impacts": {
+          "box": 0,
+          "safe": 0,
+          "glass": 0,
+          "barrel": 0,
+          "appliance": 1
+        },
+        "noiseBytes": 96000
+      },
+      "pcm": []
+    },
+    "weak": {
+      "rms": 0.0005533474849448628,
+      "peak": 0.004166618920862675,
+      "crossingHz": 25.454545454545453,
+      "throttled": false,
+      "snapshot": {
+        "context": "running",
+        "enabled": true,
+        "muted": false,
+        "engineActive": false,
+        "engineHz": 0,
+        "voices": 0,
+        "maxVoices": 2,
+        "played": {
+          "impact": 1,
+          "shatter": 0,
+          "combo": 0,
+          "rewind": 0
+        },
+        "impacts": {
+          "box": 1,
+          "safe": 0,
+          "glass": 0,
+          "barrel": 0,
+          "appliance": 0
+        },
+        "noiseBytes": 96000
+      },
+      "pcm": []
+    },
+    "strong": {
+      "rms": 0.003822636945106947,
+      "peak": 0.05264079570770264,
+      "crossingHz": 25.454545454545453,
+      "throttled": false,
+      "snapshot": {
+        "context": "running",
+        "enabled": true,
+        "muted": false,
+        "engineActive": false,
+        "engineHz": 0,
+        "voices": 0,
+        "maxVoices": 2,
+        "played": {
+          "impact": 1,
+          "shatter": 0,
+          "combo": 0,
+          "rewind": 0
+        },
+        "impacts": {
+          "box": 1,
+          "safe": 0,
+          "glass": 0,
+          "barrel": 0,
+          "appliance": 0
+        },
+        "noiseBytes": 96000
+      },
+      "pcm": []
+    },
+    "shatter": {
+      "rms": 0.01565126777841181,
+      "peak": 0.10695178061723709,
+      "crossingHz": 6470.909090909091,
+      "throttled": false,
+      "snapshot": {
+        "context": "running",
+        "enabled": true,
+        "muted": false,
+        "engineActive": false,
+        "engineHz": 0,
+        "voices": 0,
+        "maxVoices": 4,
+        "played": {
+          "impact": 0,
+          "shatter": 1,
+          "combo": 0,
+          "rewind": 0
+        },
+        "impacts": {
+          "box": 0,
+          "safe": 0,
+          "glass": 0,
+          "barrel": 0,
+          "appliance": 0
+        },
+        "noiseBytes": 96000
+      },
+      "pcm": []
+    },
+    "low": {
+      "rms": 0.021670710649750274,
+      "peak": 0.04405078664422035,
+      "crossingHz": 48.8,
+      "throttled": false,
+      "snapshot": {
+        "context": "running",
+        "enabled": true,
+        "muted": false,
+        "engineActive": true,
+        "engineHz": 48,
+        "voices": 0,
+        "maxVoices": 0,
+        "played": {
+          "impact": 0,
+          "shatter": 0,
+          "combo": 0,
+          "rewind": 0
+        },
+        "impacts": {
+          "box": 0,
+          "safe": 0,
+          "glass": 0,
+          "barrel": 0,
+          "appliance": 0
+        },
+        "noiseBytes": 96000
+      },
+      "pcm": []
+    },
+    "high": {
+      "rms": 0.04310881149879893,
+      "peak": 0.09225311875343323,
+      "crossingHz": 149.6,
+      "throttled": false,
+      "snapshot": {
+        "context": "running",
+        "enabled": true,
+        "muted": false,
+        "engineActive": true,
+        "engineHz": 155,
+        "voices": 0,
+        "maxVoices": 0,
+        "played": {
+          "impact": 0,
+          "shatter": 0,
+          "combo": 0,
+          "rewind": 0
+        },
+        "impacts": {
+          "box": 0,
+          "safe": 0,
+          "glass": 0,
+          "barrel": 0,
+          "appliance": 0
+        },
+        "noiseBytes": 96000
+      },
+      "pcm": []
+    },
+    "note0": {
+      "rms": 0.007967665626085805,
+      "peak": 0.03760431334376335,
+      "crossingHz": 460,
+      "throttled": false,
+      "snapshot": {
+        "context": "running",
+        "enabled": true,
+        "muted": false,
+        "engineActive": false,
+        "engineHz": 0,
+        "voices": 0,
+        "maxVoices": 1,
+        "played": {
+          "impact": 0,
+          "shatter": 0,
+          "combo": 1,
+          "rewind": 0
+        },
+        "impacts": {
+          "box": 0,
+          "safe": 0,
+          "glass": 0,
+          "barrel": 0,
+          "appliance": 0
+        },
+        "noiseBytes": 96000
+      },
+      "pcm": []
+    },
+    "note7": {
+      "rms": 0.00798130323612042,
+      "peak": 0.03632909059524536,
+      "crossingHz": 1156.3636363636363,
+      "throttled": false,
+      "snapshot": {
+        "context": "running",
+        "enabled": true,
+        "muted": false,
+        "engineActive": false,
+        "engineHz": 0,
+        "voices": 0,
+        "maxVoices": 1,
+        "played": {
+          "impact": 0,
+          "shatter": 0,
+          "combo": 1,
+          "rewind": 0
+        },
+        "impacts": {
+          "box": 0,
+          "safe": 0,
+          "glass": 0,
+          "barrel": 0,
+          "appliance": 0
+        },
+        "noiseBytes": 96000
+      },
+      "pcm": []
+    },
+    "poly": {
+      "rms": 0.0685866363152221,
+      "peak": 0.5171048641204834,
+      "crossingHz": 1156.3636363636363,
+      "throttled": false,
+      "snapshot": {
+        "context": "running",
+        "enabled": true,
+        "muted": false,
+        "engineActive": false,
+        "engineHz": 0,
+        "voices": 0,
+        "maxVoices": 24,
+        "played": {
+          "impact": 0,
+          "shatter": 0,
+          "combo": 24,
+          "rewind": 0
+        },
+        "impacts": {
+          "box": 0,
+          "safe": 0,
+          "glass": 0,
+          "barrel": 0,
+          "appliance": 0
+        },
+        "noiseBytes": 96000
+      },
+      "pcm": []
+    },
+    "muted": {
+      "rms": 0,
+      "peak": 0,
+      "crossingHz": 0,
+      "throttled": false,
+      "snapshot": {
+        "context": "running",
+        "enabled": true,
+        "muted": true,
+        "engineActive": false,
+        "engineHz": 0,
+        "voices": 0,
+        "maxVoices": 0,
+        "played": {
+          "impact": 0,
+          "shatter": 0,
+          "combo": 0,
+          "rewind": 0
+        },
+        "impacts": {
+          "box": 0,
+          "safe": 0,
+          "glass": 0,
+          "barrel": 0,
+          "appliance": 0
+        },
+        "noiseBytes": 96000
+      },
+      "pcm": []
+    },
+    "cancelled": {
+      "rms": 0,
+      "peak": 0,
+      "crossingHz": 0,
+      "throttled": false,
+      "snapshot": {
+        "context": "running",
+        "enabled": true,
+        "muted": false,
+        "engineActive": false,
+        "engineHz": 0,
+        "voices": 0,
+        "maxVoices": 8,
+        "played": {
+          "impact": 0,
+          "shatter": 0,
+          "combo": 8,
+          "rewind": 0
+        },
+        "impacts": {
+          "box": 0,
+          "safe": 0,
+          "glass": 0,
+          "barrel": 0,
+          "appliance": 0
+        },
+        "noiseBytes": 96000
+      },
+      "pcm": []
+    }
+  },
+  "demo": {
+    "rms": 0.019570132416014813,
+    "peak": 0.33347904682159424,
+    "crossingHz": 47.27272727272727,
+    "throttled": false,
+    "snapshot": {
+      "context": "running",
+      "enabled": true,
+      "muted": false,
+      "engineActive": false,
+      "engineHz": 155,
+      "voices": 0,
+      "maxVoices": 24,
+      "played": {
+        "impact": 5,
+        "shatter": 1,
+        "combo": 8,
+        "rewind": 1
+      },
+      "impacts": {
+        "box": 1,
+        "safe": 1,
+        "glass": 1,
+        "barrel": 1,
+        "appliance": 1
+      },
+      "noiseBytes": 96000
+    },
+    "pcm": []
+  }
+}

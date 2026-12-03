@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#243f36" />
+    <meta name="description" content="Stack your cargo, drive the hills, and upgrade your miniature delivery truck." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='13' width='28' height='12' rx='3' fill='%23ff5436'/%3E%3Cpath d='M20 13V6h7l3 7' fill='%23ff5436'/%3E%3Ccircle cx='8' cy='26' r='4' fill='%2326201d'/%3E%3Ccircle cx='25' cy='26' r='4' fill='%2326201d'/%3E%3C/svg%3E" />
+    <title>Overload Delivery</title>
+  </head>
+  <body>
+    <canvas id="game" tabindex="0" data-i18n-aria-label="Drag cargo. Rotate with R, Space or the rotate button."></canvas>
+    <header class="brand" aria-label="Overload Delivery">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M4 24h26V12h9l6 12v12H4Z"/><path class="brand-window" d="M34 16h3l4 8h-7Z"/><circle cx="13" cy="37" r="5"/><circle cx="37" cy="37" r="5"/><path class="brand-box" d="M8 12h13v12H8zM14.5 12v6"/></svg>
+      <div><h1>Overload <span>Delivery</span></h1><p><span class="location-pin" aria-hidden="true"></span> Mountain depot</p></div>
+      <div class="stage-picker"><label for="stage-select" data-i18n-text="Stage">Stage</label><select id="stage-select" data-i18n-aria-label="Stage"></select></div>
+      <div id="delivery-progress" class="delivery-progress" aria-hidden="true"><i></i></div><p id="stage-info" class="stage-info"></p>
+      <div class="wallet-bar"><button id="garage-open" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v11H3ZM8 21V11h8v10M9 7h6"/></svg><span data-i18n-text="Garage">Garage</span><b id="coins">0</b></button><span id="save-status"></span></div>
+    </header>
+
+    <nav class="top-controls" aria-label="Game"><button id="settings" class="icon-button" data-i18n-aria-label="Settings" data-i18n-title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 17h16M8 4v6M16 14v6"/></svg></button><button id="pause" class="icon-button" aria-label="일시정지" aria-pressed="false" title="일시정지 (Space)"><svg id="pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg></button></nav>
+    <details id="tuning-panel" class="tuning" hidden>
+      <summary><span><i class="status-dot"></i>물리 튜닝</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4"/></svg></summary>
+      <div class="tuning-content">
+        <p class="panel-note">테스트용 임시 조절 · 정비 구매 시 초기화됩니다.</p>
+        <div class="slider-field">
+          <label for="frequency">서스펜션 탄성 <output id="frequency-value" for="frequency">4.0 Hz</output></label>
+          <input id="frequency" type="range" min="1" max="8" step="0.1" value="4" aria-describedby="frequency-help" />
+          <div class="range-ends" id="frequency-help"><span>부드럽게</span><span>단단하게</span></div>
+        </div>
+        <div class="slider-field">
+          <label for="damping">서스펜션 감쇠 <output id="damping-value" for="damping">0.60</output></label>
+          <input id="damping" type="range" min="0.1" max="1" step="0.01" value="0.6" aria-describedby="damping-help" />
+          <div class="range-ends" id="damping-help"><span>오래 출렁임</span><span>빠르게 안정</span></div>
+        </div>
+        <div class="slider-field">
+          <label for="friction">상자 마찰력 <output id="friction-value" for="friction">0.75</output></label>
+          <input id="friction" type="range" min="0" max="1.5" step="0.05" value="0.75" aria-describedby="friction-help" />
+          <div class="range-ends" id="friction-help"><span>미끄럽게</span><span>잘 붙게</span></div>
+        </div>
+        <div class="panel-tools"><label class="check-field"><input id="wireframe" type="checkbox" /> 충돌 윤곽</label><button id="defaults" class="text-button">기본값</button></div>
+        <div class="debug-readout"><span>물리 <b>60 Hz</b></span><span id="fps">— fps</span><span id="step-time">0.0 ms</span></div>
+      </div>
+    </details>
+
+    <div class="help" id="help"><span class="step-icon" aria-hidden="true">↗</span><div><strong id="help-title">상자를 트럭에 쌓아 보세요</strong><p id="help-text">드래그로 옮기기 · R / Space로 회전</p></div></div>
+
+    <footer class="dashboard">
+      <div class="telemetry"><div class="speed"><b id="speed">0</b><span>km/h</span></div><div class="cargo-status"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7 9-4 9 4v11l-9 4-9-4ZM3 7l9 5 9-5M12 12v10M7 5l10 5"/></svg><span data-i18n-text="Cargo">Cargo</span> <b id="cargo-count">0 / 6</b></span><div id="cargo-slots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="distance-status"><span>이동 거리</span><b id="distance">0 m</b></div></div>
+      <div class="actions"><button id="rotate" class="icon-button" data-i18n-aria-label="Rotate cargo" data-i18n-title="Rotate cargo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9a8 8 0 1 1 0 7M4 4v5h5"/></svg></button><button id="go" class="go-button" disabled><span id="go-text">상자 1개부터 출발</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div>
+      <button id="restart" class="restart-button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9a8 8 0 1 1 0 7M4 4v5h5"/></svg><span data-i18n-text="Reload cargo">Reload cargo</span></button>
+    </footer>
+    <div id="paused" class="pause-veil" hidden><div><strong data-i18n-text="Take a breather">Take a breather</strong><p data-i18n-text="Your cargo is safe while paused">Your cargo is safe while paused</p><div class="settings-fields"><label for="language" data-i18n-text="Language">Language</label><select id="language"></select><div class="sound-setting"><span id="sound-label"></span><button id="sound-toggle" class="icon-button" aria-label="게임 소리" aria-pressed="true" title="소리 끄기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4Z"/><path id="sound-waves" d="M16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/></svg></button></div></div><button id="resume" data-i18n-text="Continue">Continue</button></div></div>
+    <div id="rewind-overlay" class="rewind-overlay" hidden aria-live="polite"><span aria-hidden="true">◀◀</span><strong id="rewind-caption">시간을 되감는 중</strong></div>
+    <div id="compatibility" hidden><strong data-i18n-text="3D graphics unavailable">3D graphics unavailable</strong><p data-i18n-text="Enable hardware acceleration in a WebGL browser">Enable hardware acceleration in a WebGL browser</p></div>
+    <div class="driving-keys" aria-hidden="true"><kbd>A</kbd> 후진 / 브레이크 <kbd>D</kbd> 가속 <span>·</span> <kbd>W</kbd><kbd>S</kbd> 공중 기울기 <span>·</span> <kbd>Space</kbd> 정지</div>
+    <div class="touch-controls" aria-label="터치 주행 조작"><button id="reverse" data-i18n-aria-label="Brake" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg><span data-i18n-text="Brake">Brake</span></button><button id="gas" data-i18n-aria-label="Gas" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg><span data-i18n-text="Gas">Gas</span></button></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
