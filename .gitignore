@@ -1,5 +1,7 @@
 node_modules/
 dist/
+dist-ios/
+.npm-cache/
 test-results/
 playwright-report/
 __pycache__/
@@ -25,3 +27,9 @@ ios/**/DerivedData/
 ios/**/xcuserdata/
 *.xcuserstate
 .DS_Store
+ios/App/App/public/
+ios/App/App/capacitor.config.json
+ios/App/App/config.xml
+ios/**/.build/
+*.ipa
+*.xcarchive/

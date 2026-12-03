@@ -87,3 +87,19 @@ RPM 엔진·재질별 충돌·유리 파손·코인 콤보·되감기 합성음�
 - 녹색/빨간색의 실제 PC·모바일 캡처를 확인했다. 밝은 숲과 어두운 배송소 앞에서도 중심선·색선·halo를 구별하며, 상자 면과 수직 점선이 읽힌다. 새 full-screen bloom이나 그림자 효과는 없고, 고정 크기의 선 버퍼를 재사용한다.
 - 최종 production 빌드 스모크 통과(로드·3초 대기·6초 입력, 콘솔 오류/예외/크래시0). 실기기 성능·모션 감상 검증을 뜻하지 않는다.
 - Cloudflare Pages `cab6b799` 배포 완료. 공개 주소가 검증한 새 JavaScript/CSS를 제공하며,390×844에서 실제 마우스 입력으로 녹색→빨간색→녹색→놓기 후1/4개 적재까지 통과했다. 콘솔 오류0, 배포 크기1,011,725바이트. `artifacts/highlight-live-validation.json`과 `highlight-live-{valid,invalid}.png`에 근거를 보관한다. 실제 터치 조작은 앞의 개발 브라우저 회귀에서 별도로 검사했다.
+
+## iOS 패키징 검증 — 2026-12-03
+
+`codex/ios-release`, Bundle ID `com.interest.overloaddelivery`에 Capacitor 앱 프로젝트와 전용 production 빌드를 추가했다.
+
+- 최종 단위 테스트47개 통과. 새 수명주기 테스트3개는 네이티브 비활성/웹 가시성의 독립 처리, 초기 상태 응답 경합, page cache 복귀를 검사한다.
+- 관련 개발 브라우저11시나리오에서 모바일·언어·오디오·되감기와 새 네이티브 브리지 모의 입력 해제를 확인했다. 최초 오디오1건은 Vite 의존성 갱신 중 페이지 재로딩으로 중단되었고, 오디오/수명주기5건 재실행은 모두 통과했다.
+- iOS production 브라우저1시나리오 통과: WebGL2, 개발 probe/디버그 숨김, 주입된 Poki SDK 미호출, 외부 요청0·오류0, 언어/소리 저장, 이미 로드한 게임의 오프라인 조작.
+- 375×667,844×390,768×1024에서 독일어 설정 링크의44px 이상 터치 높이와 가로 잘림 없음을 확인했다. 캡처를 직접 검토해 가로 화면 버튼/링크 흐름을 보정했다. `artifacts/ios-settings-*.png`는 Chromium 캡처다.
+- `npm run build`, `npm run ios:sync`, `npm run ios:check` 통과. 로컬 웹 payload1,027,440바이트. 복사본과 원본 해시, Bundle ID, SPM 고정 버전, SDK/probe 제외, RGB1024 앱 아이콘 검사 통과.
+- 최종 iOS production 스모크: load/idle3초/input6초, 콘솔 오류·예외·충돌0.
+- Capacitor 프로젝트 생성·동기화는 tar8.1.0 override로 수행했고 의존성 설치 후 npm audit 보고 취약점0.
+
+근거: `artifacts/ios-package-validation.json`, `artifacts/ios-readiness-validation.json`, `artifacts/ios-package-portrait.png`, `artifacts/ios-package-landscape.png`, `artifacts/ios-settings-375.png`, `artifacts/ios-settings-844.png`, `artifacts/ios-settings-768.png`.
+
+네이티브 이벤트는 브라우저에서 모의 브리지로 검사했다. 이 결과는 실제 WKWebView 수명주기·광고·실기기 청음·모든 코스 클리어·Xcode 컴파일·TestFlight 성공을 입증하지 않는다. `.github/workflows/ios.yml`의 unsigned Mac 빌드는 추가했으나 원격 실행하지 않았다. 서명/IPA/스토어 제출은 아직 없다.

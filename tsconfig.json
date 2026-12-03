@@ -13,5 +13,5 @@
     "skipLibCheck": true,
     "types": ["vite/client", "node"]
   },
-  "include": ["src", "tests", "playwright.config.ts", "vite.config.ts"]
+  "include": ["src", "tests", "playwright.config.ts", "playwright.ios.config.ts", "vite.config.ts", "capacitor.config.ts", "scripts/verify-ios.ts"]
 }

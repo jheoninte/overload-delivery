@@ -2,6 +2,8 @@
 
 GitHub의 `main`은 웹 버전 기준이며, `codex/ios-release`는 iOS 앱 출시 준비용 브랜치다. 앱 전환 방향과 남은 출시 작업은 [IOS_RELEASE.md](IOS_RELEASE.md)를 참고한다.
 
+iOS 프로젝트를 준비하려면 `npm ci` → `npm run ios:sync` → `npm run ios:check`를 실행한다. Bundle ID는 `com.interest.overloaddelivery`이며 로컬 웹 리소스를 포함하는 Capacitor 앱이다. Mac/Xcode 26 이상에서 `npm run ios:open`으로 열 수 있다. 제출 초안은 [IOS_STORE_METADATA.md](IOS_STORE_METADATA.md), 개인정보 대조표는 [IOS_PRIVACY_REVIEW.md](IOS_PRIVACY_REVIEW.md)에 있다. 서명·TestFlight·실기기 검증은 아직 수행하지 않았다.
+
 실제 Planck 강체와 WheelJoint로 상자를 적재하고 언덕 위에서 서스펜션을 시험하는 샌드박스. Milestone 1 이후의 아트 개선 요청에 따라 실시간 조명·접촉 그림자·재질을 갖춘 WebGL 2.5D 미니어처로 표현 계층을 교체했다.
 
 현재 5개 Act·15개 코스(140–450m)를 좌측 코스 선택기에서 바로 주행할 수 있다. 도착선을 넘고 화물을 실은 채 1.2초간 바로 서 있으면 다음 코스 버튼을 사용할 수 있다. 스테이지 구성·좌표·구현 범위는 `STAGES.md`, 단일 데이터 원본은 `src/game/levels/stages.ts`다.

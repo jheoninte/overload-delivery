@@ -1,3 +1,5 @@
+import { nativeBuild } from '../platform/runtime';
+
 export const LANGUAGES = ['en', 'fr', 'it', 'de', 'es', 'tr', 'ko'] as const;
 export type Language = typeof LANGUAGES[number];
 export const LANGUAGE_NAMES: Record<Language, string> = { en: 'English', fr: 'Français', it: 'Italiano', de: 'Deutsch', es: 'Español', tr: 'Türkçe', ko: '한국어' };
@@ -8,6 +10,8 @@ export const MESSAGES = {
   'Coins': ['Pièces', 'Monete', 'Münzen', 'Monedas', 'Altın', '코인'],
   'Cargo': ['Colis', 'Carico', 'Ladung', 'Carga', 'Yük', '화물'],
   'Settings': ['Réglages', 'Impostazioni', 'Einstellungen', 'Ajustes', 'Ayarlar', '설정'],
+  'Privacy policy': ['Confidentialité', 'Privacy', 'Datenschutz', 'Privacidad', 'Gizlilik', '개인정보처리방침'],
+  'Contact support': ['Assistance', 'Assistenza', 'Support kontaktieren', 'Contactar soporte', 'Destek', '고객 지원'],
   'Language': ['Langue', 'Lingua', 'Sprache', 'Idioma', 'Dil', '언어'],
   'Pause': ['Pause', 'Pausa', 'Pause', 'Pausa', 'Duraklat', '일시정지'],
   'Continue': ['Continuer', 'Continua', 'Weiter', 'Continuar', 'Devam et', '계속하기'],
@@ -122,7 +126,7 @@ export function initializeLanguage(): void {
   const query = supportedLanguage(new URLSearchParams(location.search).get('lang'));
   explicit = !!query || !!supportedLanguage(saved);
   let sdk: unknown;
-  try { sdk = window.PokiSDK?.getLanguage?.(); } catch { /* Platform language is optional. */ }
+  try { sdk = nativeBuild ? undefined : window.PokiSDK?.getLanguage?.(); } catch { /* Platform language is optional. */ }
   setLanguage(query ?? resolveLanguage(saved, sdk, navigator.language), false);
 }
 export function applySdkLanguage(value: unknown): void { if (!explicit) setLanguage(resolveLanguage(null, value, navigator.language), false); }

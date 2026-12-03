@@ -1,5 +1,8 @@
 # Runtime dependencies
 
+- Capacitor core/iOS 8.6.3 — MIT, Drifty Co. Full licenses: `public/licenses/capacitor-core.txt`, `public/licenses/capacitor-ios.txt`. Source: https://github.com/ionic-team/capacitor
+- Capacitor App 8.1.2 — MIT, Ionic. Full license: `public/licenses/capacitor-app.txt`. Source: https://github.com/ionic-team/capacitor-plugins
+
 - Planck 1.4.2 — MIT, copyright Erin Catto and Ali Shakiba. Full license: `public/licenses/planck.txt`, copied into `dist/licenses/planck.txt` at build time. Source: https://github.com/piqnt/planck.js
 - Three.js — MIT, copyright three.js authors. Full license: `public/licenses/three.txt`, copied into `dist/licenses/three.txt` at build time. Source: https://github.com/mrdoob/three.js (exact version in `package-lock.json`).
 

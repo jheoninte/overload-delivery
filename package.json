@@ -7,23 +7,42 @@
     "dev": "vite --host 127.0.0.1 --port 5188 --strictPort",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 127.0.0.1",
-    "test": "node --import tsx --test tests/physics.test.ts tests/stages.test.ts tests/progress.test.ts tests/rewind.test.ts tests/audio.test.ts tests/economy.test.ts tests/i18n.test.ts",
+    "test": "node --import tsx --test tests/physics.test.ts tests/stages.test.ts tests/progress.test.ts tests/rewind.test.ts tests/audio.test.ts tests/economy.test.ts tests/i18n.test.ts tests/lifecycle.test.ts",
     "test:browser": "playwright test",
     "balance:report": "node --import tsx scripts/economy-report.ts",
     "test:smoke": "node .agents/skills/smoke-testing-web-games/scripts/smoke-test.mjs http://127.0.0.1:5188",
     "test:release": "node scripts/verify-release.mjs",
-    "deploy": "npx --yes wrangler@4 pages deploy dist --project-name overload-delivery --branch main"
+    "deploy": "npx --yes wrangler@4 pages deploy dist --project-name overload-delivery --branch main",
+    "build:ios": "tsc --noEmit && vite build --mode ios",
+    "ios:sync": "npm run build:ios && cap sync ios",
+    "ios:open": "cap open ios",
+    "ios:check": "node --import tsx scripts/verify-ios.ts",
+    "preview:ios": "vite preview --mode ios --host 127.0.0.1 --port 5190 --strictPort",
+    "test:ios-browser": "playwright test --config playwright.ios.config.ts",
+    "ios:branding": "node scripts/generate-ios-branding.mjs"
   },
   "dependencies": {
+    "@capacitor/app": "8.1.2",
+    "@capacitor/core": "8.6.3",
+    "@capacitor/ios": "8.6.3",
     "planck": "^1.4.2",
     "three": "^0.187.0"
   },
   "devDependencies": {
+    "@capacitor/cli": "8.6.3",
     "@playwright/test": "^1.65.2",
     "@types/node": "^22.20.7",
     "@types/three": "^0.187.0",
     "tsx": "^4.23.15",
     "typescript": "^5.9.3",
     "vite": "^6.4.6"
+  },
+  "overrides": {
+    "@capacitor/cli": {
+      "tar": "8.1.0"
+    }
+  },
+  "engines": {
+    "node": ">=22.0.0"
   }
 }

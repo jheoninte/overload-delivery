@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-03",
+  "branch": "codex/ios-release",
+  "bundleId": "com.interest.overloaddelivery",
+  "unitTests": { "passed": 47, "failed": 0 },
+  "developmentBrowserScenarios": { "uniquePassed": 11, "initialTransientFailure": "Vite dependency refresh destroyed the first audio test page context", "audioAndLifecycleRerun": { "passed": 5, "failed": 0 } },
+  "iosProductionBrowser": { "passed": 1, "failed": 0, "engine": "Chromium", "externalRequests": 0, "consoleErrors": 0, "viewports": ["390x844", "375x667", "844x390", "768x1024"] },
+  "nativeLifecycleTest": "Mock Capacitor bridge in Chromium; NOT a device or WKWebView test",
+  "smoke": { "passed": true, "idleSeconds": 3, "inputSeconds": 6 },
+  "webBuild": "PASS",
+  "iosSyncAndPackageCheck": "PASS",
+  "webPayloadBytes": 1027440,
+  "nativeCompile": "NOT RUN - macOS/Xcode required",
+  "deviceAndTestFlight": "NOT RUN",
+  "storeSubmission": "NOT RUN",
+  "remoteCI": "Configured, NOT RUN"
+}

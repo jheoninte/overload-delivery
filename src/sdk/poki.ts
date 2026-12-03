@@ -1,3 +1,5 @@
+import { nativeBuild } from '../platform/runtime';
+
 export interface PokiApi {
   init(): Promise<unknown>;
   getLanguage?(): string;
@@ -48,7 +50,7 @@ export class PokiBridge {
 
 /** Opt-in for the Poki build; local/default builds retain zero external requests. */
 export async function loadPokiSdk(): Promise<void> {
-  if (window.PokiSDK || import.meta.env.VITE_POKI_SDK !== 'true') return;
+  if (nativeBuild || window.PokiSDK || import.meta.env.VITE_POKI_SDK !== 'true') return;
   await new Promise<void>((resolve) => {
     const script = document.createElement('script');
     const timeout = window.setTimeout(done, 8000);

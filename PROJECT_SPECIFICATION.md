@@ -121,3 +121,6 @@ MouseJoint 대신 드래그 화물을 충돌에서 제외하고 Three.js 반투�
 ## 후속 요청 — 적재 윤곽선 발광 폴리싱 (2026-12-03)
 
 쌓을 수 있을 때의 녹색 윤곽선과 쌓을 수 없을 때의 빨간 윤곽선을 더 선명하고 빛나게 다듬는다. 화면 픽셀 기준 굵기·밝은 중심선·색 번짐·대비 테두리와 제한적인 상태 전환 광량 효과를 사용한다. 실제 Ghost 위치·회전·적재 유효 판정은 유지한다. 모션 감소에서는 정적인 발광을 사용하고 모바일·저사양 품질에서도 판독 가능해야 한다.
+# iOS 출시 후속 요청 (2026-12-03)
+
+기존 iOS 전용 `codex/ios-release` 브랜치에서 출시 준비를 수행한다. 사용자가 지정한 Bundle ID는 `com.interest.overloaddelivery`다. 앱 표시 이름은 `Overload Delivery`를 사용한다. 기존 물리·코스·성장·저장 정책을 유지하고 Capacitor의 로컬 WKWebView 패키징, 앱 수명주기, 네이티브 빌드와 웹 광고 분리, 출시 자료를 준비한다. 사용자 제공 개인정보처리방침은 https://www.comino.app/girl-privacy 이며 지원 이메일은 cs@comino.app, 담당자는 JUN IENTAE다. 서명·실기기·TestFlight/App Store 제출은 실제 Mac/Apple 계정 검증을 거쳐야 한다. 상세 구성과 남은 게이트는 `IOS_RELEASE.md`를 따른다.

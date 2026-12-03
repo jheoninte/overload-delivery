@@ -17,7 +17,7 @@ button, button *, #game {
 }
 button:disabled { cursor: default; }
 button:not(:disabled):active { transform: translateY(2px); }
-button:focus-visible, summary:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid #fff0a8; outline-offset: 4px; }
+button:focus-visible, summary:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid #fff0a8; outline-offset: 4px; }
 button svg, .cargo-status svg { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
 [hidden] { display: none !important; }
 #game { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; outline: none; }
@@ -71,6 +71,9 @@ body[data-mode="driving"] .actions:has(#go[hidden]) { display: none; }
 .pause-veil strong { display: block; font-size: 28px; line-height: 1.2; }
 .pause-veil p { font-size: 15px; line-height: 1.5; color: var(--muted); }
 .settings-fields { display: grid; gap: 12px; margin: 24px 0 18px; }
+.app-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
+.app-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 4px 8px; color: var(--paper); font-size: var(--font-info); text-underline-offset: 3px; border-radius: 6px; }
+.app-links a:active { background: var(--ink); }
 .settings-fields > label { font-weight: 700; font-size: 15px; }
 #language { width: 100%; min-height: 50px; font-size: 17px; padding: 8px 12px; background: #17372b; color: var(--paper); border: 1px solid #95ac86; border-radius: 9px; }
 .sound-setting { display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: 16px; }
@@ -164,7 +167,7 @@ body[data-mode="driving"] .actions:has(#go[hidden]) { display: none; }
   .wallet-bar button > span { display: none; }
   .wallet-bar b { font-size: 20px; }
   #save-status { max-width: 100px; font-size: 12px; }
-  .dashboard { left: 16px; right: 16px; bottom: max(24px, env(safe-area-inset-bottom)); padding: 14px; min-height: 82px; gap: 12px; border-radius: 16px; }
+  .dashboard { left: max(16px, env(safe-area-inset-left)); right: max(16px, env(safe-area-inset-right)); bottom: max(24px, env(safe-area-inset-bottom)); padding: 14px; min-height: 82px; gap: 12px; border-radius: 16px; }
   .telemetry { gap: 12px; }
   .cargo-status > span { gap: 6px; }
   .cargo-status > span > span, #cargo-slots { display: none; }
@@ -193,14 +196,14 @@ body[data-mode="driving"] .actions:has(#go[hidden]) { display: none; }
   h1 { font-size: 24px; margin-bottom: 10px; }
   .stage-picker { width: 260px; }
   .delivery-progress, .stage-info { display: none; }
-  .top-controls { top: 12px; right: max(16px, env(safe-area-inset-right)); }
-  .wallet-bar { top: 12px; right: max(144px, calc(env(safe-area-inset-right) + 144px)); }
-  .dashboard { min-height: 72px; padding: 8px 14px; bottom: 16px; left: 16px; right: 16px; }
+  .top-controls { top: max(12px, env(safe-area-inset-top)); right: max(16px, env(safe-area-inset-right)); }
+  .wallet-bar { top: max(12px, env(safe-area-inset-top)); right: max(144px, calc(env(safe-area-inset-right) + 144px)); }
+  .dashboard { min-height: 72px; padding: 8px 14px; bottom: max(16px, env(safe-area-inset-bottom)); left: max(16px, env(safe-area-inset-left)); right: max(16px, env(safe-area-inset-right)); }
   .help { bottom: 104px; padding: 9px 18px; }
   .help strong { font-size: 17px; }
   .help p { font-size: 14px; }
   .go-button { min-height: 52px; }
-  .garage { margin: auto 16px auto auto; max-height: calc(100dvh - 24px); }
+  .garage { margin: auto max(16px, env(safe-area-inset-right)) auto auto; max-height: calc(100dvh - 24px); }
   #rotate { bottom: 108px; }
   .pause-veil > div { width: 540px; padding: 20px; }
   .pause-veil p { margin: 8px 0; }

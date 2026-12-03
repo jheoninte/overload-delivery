@@ -1,0 +1,8 @@
+{
+  "bundleId": "com.interest.overloaddelivery",
+  "bytes": 1027440,
+  "files": 15,
+  "checks": "PASS",
+  "nativeCompile": "NOT RUN: requires macOS/Xcode",
+  "deviceTesting": "NOT RUN"
+}

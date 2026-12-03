@@ -14,6 +14,9 @@ import { FailureDialog } from './game/ui/failure';
 import { SoundEngine } from './game/audio/sfx';
 import { GameAudio } from './game/audio/gameAudio';
 import { PokiBridge, loadPokiSdk } from './sdk/poki';
+import { nativeApp, nativeBuild } from './platform/runtime';
+import { installLifecycle } from './platform/lifecycle';
+import { App } from '@capacitor/app';
 
 function element<T extends HTMLElement>(id: string): T {
   const target = document.getElementById(id);
@@ -31,7 +34,7 @@ const renderer = new Renderer(canvas);
 const sound = new SoundEngine();
 const gameAudio = new GameAudio(sound);
 try { sound.setUserMuted(localStorage.getItem('overload-delivery.sound.v1') === 'muted'); } catch { /* Preference is session-only when storage is denied. */ }
-const sdk = new PokiBridge(() => window.PokiSDK, debugUI && import.meta.env.VITE_POKI_SDK !== 'true', (muted) => sound.setMuted(muted));
+const sdk = new PokiBridge(() => nativeBuild ? undefined : window.PokiSDK, !nativeBuild && debugUI && import.meta.env.VITE_POKI_SDK !== 'true', (muted) => sound.setMuted(muted));
 const clock = new FixedClock();
 const keys = new Set<string>();
 const pedals = new Map<number, number>();
@@ -76,6 +79,8 @@ if (matchMedia('(max-width: 700px), (pointer: coarse)').matches) {
   element<HTMLDetailsElement>('tuning-panel').open = false;
 }
 let paused = false;
+let foreground = !nativeApp && !document.hidden;
+let frameRequest: number | undefined;
 let pointer: number | null = null;
 let lastFrame = performance.now();
 let lastUI = 0;
@@ -103,6 +108,7 @@ function clearInput(): void {
 }
 
 function setPaused(value: boolean): void {
+  value = value || !foreground;
   paused = value;
   clearInput();
   clock.reset();
@@ -293,6 +299,9 @@ element('restart').addEventListener('click', () => {
 pauseButton.addEventListener('click', () => setPaused(!paused));
 element('settings').addEventListener('click', () => setPaused(true));
 element('paused').firstElementChild!.append(element('restart'));
+if (nativeBuild) {
+  element('restart').insertAdjacentHTML('afterend', '<nav class="app-links"><a id="app-privacy" href="https://www.comino.app/girl-privacy" target="_blank" rel="noopener noreferrer" data-i18n-text="Privacy policy">Privacy policy</a><a href="mailto:cs@comino.app" data-i18n-text="Contact support">Contact support</a></nav>');
+}
 element('resume').addEventListener('click', () => setPaused(false));
 rotateButton.addEventListener('pointerdown', (event) => {
   event.preventDefault();
@@ -368,7 +377,6 @@ window.addEventListener('keydown', (event) => {
 });
 window.addEventListener('keyup', (event) => { keys.delete(event.code); });
 window.addEventListener('blur', clearInput);
-document.addEventListener('visibilitychange', () => { sound.setHidden(document.hidden); if (document.hidden) setPaused(true); });
 
 for (const [button, direction] of [[gas, 1], [reverse, -1]] as const) {
   button.addEventListener('pointerdown', (event) => {
@@ -406,11 +414,12 @@ updateUI();
 window.addEventListener('languagechange', () => { translateUI(); garage.refreshLanguage(); failure.refreshLanguage(); updateUI(); });
 translateUI(); updateUI();
 void loadPokiSdk().then(() => sdk.initialize()).then(() => {
-  try { applySdkLanguage(window.PokiSDK?.getLanguage?.()); } catch { /* Optional platform language. */ }
+  try { if (!nativeBuild) applySdkLanguage(window.PokiSDK?.getLanguage?.()); } catch { /* Optional platform language. */ }
 });
 
 function frame(now: number): void {
-  if (!renderer.supported) return;
+  frameRequest = undefined;
+  if (!renderer.supported || !foreground) return;
   const elapsed = Math.max(0, (now - lastFrame) / 1000);
   lastFrame = now;
   if (elapsed > 0) fps += (Math.min(240, 1 / elapsed) - fps) * 0.05;
@@ -440,16 +449,32 @@ function frame(now: number): void {
   renderer.camera.update(game, Math.min(elapsed, 0.05), renderer.effects.cameraKick);
   renderer.draw(game, alpha);
   if (now - lastUI > 100) { updateUI(); lastUI = now; }
-  if (!document.hidden) requestAnimationFrame(frame);
+  scheduleFrame();
 }
-document.addEventListener('visibilitychange', () => {
-  if (!document.hidden) { renderer.invalidate(); lastFrame = performance.now(); requestAnimationFrame(frame); }
+function scheduleFrame(): void {
+  if (foreground && renderer.supported && frameRequest === undefined) frameRequest = requestAnimationFrame(frame);
+}
+
+const lifecycleReady = installLifecycle((active) => {
+  foreground = active;
+  sound.setHidden(!active);
+  if (!active) {
+    setPaused(true);
+    if (frameRequest !== undefined) cancelAnimationFrame(frameRequest);
+    frameRequest = undefined;
+  } else {
+    renderer.invalidate(); clock.reset(); lastFrame = performance.now(); scheduleFrame();
+  }
+}, nativeApp ? App : undefined);
+if (import.meta.hot) import.meta.hot.dispose(() => {
+  if (frameRequest !== undefined) cancelAnimationFrame(frameRequest);
+  void lifecycleReady.then((dispose) => dispose());
 });
 if (!renderer.supported) {
   document.body.classList.add('webgl-unavailable');
   element('compatibility').hidden = false;
 }
-requestAnimationFrame(frame);
+scheduleFrame();
 
 // Read-only probes are development-only. Browser tests still operate the real UI.
 if (import.meta.env.DEV) {
