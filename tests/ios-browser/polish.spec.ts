@@ -81,9 +81,7 @@ test('iOS enamel UI keeps result actions compact and upgrades persist across pho
     await expect(page.locator('.garage-next')).toBeHidden();
     const bounds = await page.locator('.delivery-receipt').boundingBox();
     expect(bounds!.height).toBeGreaterThanOrEqual(44);
-    const receipt = await page.locator('.delivery-receipt').boundingBox();
-    const note = await page.locator('.garage-note').boundingBox();
-    expect(note!.y - receipt!.y - receipt!.height).toBeLessThanOrEqual(16);
+    await expect(page.locator('.garage-note')).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     const issues = await page.evaluate('(' + lint + ')()');
     audits.push({ viewport, lint: issues });

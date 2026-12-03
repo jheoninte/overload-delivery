@@ -53,7 +53,7 @@ test('receipt bonus handles denied/error/success ads and survives reload without
   await page.reload(); await expect(page.locator('#coins')).toHaveText('14,976'); await page.locator('#garage-open').click();
   await expect(page.locator('#double-reward')).toBeDisabled();
   await page.locator('[data-upgrade="engine"]').click();
-  await expect(page.locator('.upgrade-engine .upgrade-shortfall')).toHaveText('장착 완료! 화물을 다시 적재하세요.');
+  await expect(page.locator('.upgrade-engine .upgrade-shortfall')).toHaveCount(0);
   await page.keyboard.press('Escape'); await page.locator('#stage-select').selectOption('12');
   expect((await page.evaluate(() => window.__OVERLOAD__.snapshot())).progress.active!.replay).toBe(true);
   expect(errors).toEqual([]);

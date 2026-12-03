@@ -30,9 +30,16 @@ npm run ios:open
 
 ## 검증과 남은 확인
 
+### 2026-12-03 채팅 작업 통합 후 재검증
+
+- GitHub `origin/codex/ios-release` 최신 상태를 fetch로 확인했다. 동일 폴더를 사용하는 채팅의 미커밋 변경인 압축 차고 UI, 웹 파비콘/홈 화면 아이콘, 관련 명세·브라우저 검사를 함께 반영했다. 기존 iOS 아이콘·그래픽·화물 적재 작업은 기존 커밋에 보존되어 있다.
+- `npm test` 47개, `npm run build`, `npm run build:ios`, `npm run ios:check`, `npm run test:ios-browser` 4개가 통과했다. iOS preview의 load/idle/input 스모크도 console error·예외·크래시 없이 통과했다.
+- 아래의 과거 브라우저 실패 기록 이후 위 4개 검사가 이번 실행에서 모두 통과했다. 실기기·Xcode 검증 범위는 변하지 않는다.
+- 사운드 채팅에서 중단된 `src/game/audio/kit.ts` 초안은 기존 커밋 `bd3efbe`에 보존되어 있으며 런타임 연결 완료로 간주하지 않는다.
+
 - iOS TypeScript/Vite 빌드, 자산 복사, 패키지 일치·Portrait 설정 검사를 통과한 실행이 있다.
 - 세로 UI 중간 버전에서 패키지/실제 적재·페달·ST01 배송/구매·저장/안전영역 브라우저 검사4개가 통과했다.
-- **최신 재실행은 전체 통과가 아니다.** 패키지는 통과했으나 적재 후 출발 버튼 미활성화, 뒤쪽 일시정지 패널을 포함한 UI lint 경고, 검사 worker의 메모리 부족 종료가 발생했다. 이후 운영체제 셸에서도 메모리 초기화 오류가 관찰되었다. 각 실패의 원인을 모두 환경 문제로 확정하지 않았으며 Mac에서 단독 재검증이 필요하다.
+- 과거 재실행에서는 패키지는 통과했으나 적재 후 출발 버튼 미활성화, 뒤쪽 일시정지 패널을 포함한 UI lint 경고, 검사 worker의 메모리 부족 종료가 발생했다. 이후 운영체제 셸에서도 메모리 초기화 오류가 관찰되었다. 각 실패의 원인을 모두 환경 문제로 확정하지 않았다. 이번 통합 후 재검증은 위 기록처럼 4개 모두 통과했으며 Mac에서도 단독 재검증한다.
 - Mac 재검증: `npm test`, `npm run build:ios`, `npm run test:ios-browser`. 필요하면 `npx playwright install chromium`을 먼저 실행한다. 다른 자동 브라우저 검사와 병렬로 돌리지 않는다.
 - `artifacts/ios-polish-*.png`, `ios-portrait-*.png`와 validation JSON에는 이전 실행 기록도 포함된다. 존재만으로 최신 소스 전체 통과를 의미하지 않는다.
 - 모의 CSS 안전영역 검사와 실제 iPhone/iPad 검사를 구별한다. Portrait 잠금·WKWebView 입력·VoiceOver·텍스트 확대·GPU 성능·오디오 청음은 실기기에서 확인한다.

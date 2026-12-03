@@ -81,14 +81,14 @@ body.ios-app {
 .ios-app .garage-next::after { content: '➜'; margin-left: 12px; }
 .ios-app .double-reward { background: #326e5d; color: var(--paper); border: 1px solid #a9d6b4; box-shadow: inset 0 2px #ffffff26, 0 3px #10332e; }
 .ios-app .garage-note { font-size: 13px; margin: 0 0 8px; }
-.ios-app .upgrade-list { gap: 8px; }
-.ios-app .upgrade-row { padding: 12px 0; column-gap: 12px; row-gap: 0; }
+.ios-app .upgrade-list { gap: 4px; }
+.ios-app .upgrade-row { padding: 8px 0; column-gap: 12px; row-gap: 0; }
 .ios-app .upgrade-icon { background: var(--enamel); border: 1px solid #7ca88c; box-shadow: inset 0 2px 3px #ffffff22, 0 3px #0c322f; }
 .ios-app .upgrade-row h3 { font-size: 20px; }
 .ios-app .upgrade-description { margin: 4px 0 8px; }
 .ios-app .upgrade-meter i { height: 7px; background: #0d3735; box-shadow: inset 0 1px 2px #061d2a66; }
 .ios-app .upgrade-meter i.filled { background: linear-gradient(#ffe49a, #eaa533); box-shadow: 0 1px #0e3532; }
-.ios-app .upgrade-look { margin: 6px 0 8px; font-size: 12px; }
+.ios-app .upgrade-look { margin: 5px 0 0; font-size: 12px; }
 .ios-app .upgrade-row button { min-height: 46px; padding: 8px 14px; border-radius: 12px; }
 .ios-app .upgrade-row button:disabled { color: #d6dfcb; background: #3c5b50; border: 1px solid #74917d; box-shadow: inset 0 1px #ffffff22, 0 3px #143b34; text-shadow: none; }
 .ios-app .upgrade-shortfall { grid-column: 3; grid-row: 5; align-self: center; margin: 0; max-width: 120px; text-align: right; font-size: 13px; }
@@ -119,6 +119,7 @@ body.ios-app {
 }
 .ios-app :is(.garage-wallet strong, .wallet-bar b) { color: #ffe29a; text-shadow: 0 2px 0 #80501d, 0 4px 3px #0c2e3570; }
 .ios-app .garage-wallet .coin-icon { width: 36px; height: 36px; }
+.ios-app .garage-wallet .coin-amount { gap: 6px; }
 .ios-app .garage-wallet strong { font-size: 34px; }
 .ios-app .delivery-receipt strong.coin-amount { display: flex; justify-content: flex-start; gap: 10px; }
 .ios-app .delivery-receipt .coin-icon { width: 40px; height: 40px; }
