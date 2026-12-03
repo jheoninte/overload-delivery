@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-03",
+  "timezone": "Asia/Tokyo",
+  "repository": "https://github.com/jheoninte/overload-delivery",
+  "branch": "codex/ios-release",
+  "commit": "606e0542c7277bd582f49359088141bdfe07be51",
+  "bundleId": "com.interest.overloaddelivery",
+  "teamId": "79978S7426",
+  "version": "1.0.0",
+  "build": "1",
+  "xcode": "27.2 (27B52)",
+  "unitTests": {
+    "passed": 47,
+    "failed": 0
+  },
+  "iosPackageCheck": "PASS",
+  "iosBrowserTests": {
+    "passed": 1,
+    "failed": 0
+  },
+  "deviceArchive": "PASS",
+  "codeSignatureVerification": "PASS",
+  "simulatorReleaseBuild": "PASS",
+  "appStoreConnectUpload": "SUCCEEDED",
+  "uploadCompletedAt": "2026-12-03T12:29:34+09:00",
+  "testFlightStatus": "Ready to Test",
+  "testerDistribution": "Owner Internal: 1 tester, 1 build; account holder invitation sent and verified in UI",
+  "physicalDeviceTesting": "NOT RUN",
+  "testFlightUrl": "https://appstoreconnect.apple.com/apps/6842263887/testflight/ios",
+  "testFlightBuildId": "ac23d881-08a5-475a-a532-e6ef5d8274d3",
+  "testFlightGroupId": "0a15a109-2d2b-4976-a531-afa08350dfeb"
+}
