@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "build": 3,
+  "bundleId": "com.interest.overloaddelivery",
+  "sourceBase": "27a295f",
+  "appleBuildId": "acd4c357-816a-40d8-8679-3eff453f71cc",
+  "upload": "succeeded",
+  "internalGroup": "Owner Internal",
+  "status": "Testing",
+  "testAds": true,
+  "unitTests": 50,
+  "iosBrowserTests": 4,
+  "runtimeSmoke": "passed",
+  "privacyManifests": 18,
+  "skAdNetworks": 50,
+  "warnings": [
+    "Vendor binary dSYMs unavailable; SDK crash symbolication may be limited"
+  ],
+  "physicalDeviceVerified": false,
+  "productionAdsVerified": false
+}

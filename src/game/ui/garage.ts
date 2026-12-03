@@ -23,7 +23,7 @@ export class Garage {
   private readonly rewardStatus = document.createElement('p');
   private adState: PokiBridge['state'] = 'loading';
   private fullLoad = false;
-  constructor(private store: ProgressStore, private onBuy: () => void, private onClose: () => void, onNext: () => void, onDouble: () => void) {
+  constructor(private store: ProgressStore, private onBuy: (part: UpgradeKey) => void, private onClose: () => void, onNext: () => void, onDouble: () => void) {
     this.dialog.id = 'garage'; this.dialog.className = 'garage'; this.dialog.setAttribute('aria-labelledby', 'garage-title');
     this.dialog.innerHTML = '<header class="garage-header"><h2 id="garage-title" data-i18n-text="Upgrade your truck"></h2><button class="garage-close" data-i18n-aria-label="Close">×</button></header>';
     this.closeButton = this.dialog.querySelector<HTMLButtonElement>('.garage-close')!;
@@ -95,7 +95,7 @@ export class Garage {
       }
       button.addEventListener('click', () => {
         const result = this.store.purchase(key);
-        if (result === 'bought') this.onBuy();
+        if (result === 'bought') this.onBuy(key);
         this.render(); this.status.textContent = result === 'bought' ? '' : t('Check your coins and upgrade level');
         (this.list.querySelector<HTMLButtonElement>(`button[data-upgrade="${key}"]:not(:disabled)`) ?? (!this.next.hidden ? this.next : this.dialog.querySelector<HTMLButtonElement>('.garage-done')))?.focus({ preventScroll: true });
       });

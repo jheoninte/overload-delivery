@@ -1,5 +1,7 @@
 import UIKit
 import Capacitor
+import FirebaseCore
+import FirebaseAnalytics
 
 @UIApplicationMain
 class AppDelegate: UIResponder, UIApplicationDelegate {
@@ -7,7 +9,11 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     var window: UIWindow?
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        // Override point for customization after application launch.
+        if FirebaseApp.app() == nil { FirebaseApp.configure() }
+        let enabled = UserDefaults.standard.bool(forKey: "overload.analytics.enabled")
+        Analytics.setConsent([.analyticsStorage: enabled ? .granted : .denied,
+                              .adStorage: .denied, .adUserData: .denied, .adPersonalization: .denied])
+        Analytics.setAnalyticsCollectionEnabled(enabled)
         return true
     }
 

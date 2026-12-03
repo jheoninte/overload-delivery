@@ -39,7 +39,14 @@ for (const key of ['UISupportedInterfaceOrientations', 'UISupportedInterfaceOrie
 assert.match(info, /<key>UIRequiresFullScreen<\/key>\s*<true\s*\/>/);
 const privacy = await readFile(`${native}/PrivacyInfo.xcprivacy`, 'utf8');
 assert.match(privacy, /NSPrivacyTracking<\/key>\s*<false\s*\/>/);
-assert.match(privacy, /NSPrivacyCollectedDataTypes<\/key>\s*<array\s*\/>/);
+assert.ok(privacy.includes('NSPrivacyCollectedDataTypeProductInteraction'));
+assert.ok(privacy.includes('NSPrivacyAccessedAPICategoryUserDefaults') && privacy.includes('CA92.1'));
+assert.ok(info.includes('ca-app-pub-6762072012517736~3734020319'));
+assert.match(info, /<key>FIREBASE_ANALYTICS_COLLECTION_ENABLED<\/key>\s*<false\s*\/>/);
+assert.ok(project.includes('FirebaseAnalyticsCore') && project.includes('GoogleMobileAds'));
+const firebase = await readFile(`${native}/GoogleService-Info.plist`, 'utf8');
+assert.match(firebase, /<key>BUNDLE_ID<\/key>\s*<string>com.interest.overloaddelivery<\/string>/);
+assert.match(firebase, /<key>PROJECT_ID<\/key>\s*<string>overload-delivery<\/string>/);
 let bytes = 0;
 const files = await readdir('dist-ios', { recursive: true });
 for (const file of files) {

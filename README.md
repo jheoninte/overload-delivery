@@ -1,3 +1,5 @@
+iOS Google SDK 연동 및 TestFlight 검증: [GOOGLE_SERVICES.md](GOOGLE_SERVICES.md).
+
 # Overload Delivery
 
 GitHub의 `main`은 웹 버전 기준이며, `codex/ios-release`는 iOS 앱 출시 준비용 브랜치다. 앱 전환 방향과 남은 출시 작업은 [IOS_RELEASE.md](IOS_RELEASE.md)를 참고한다.

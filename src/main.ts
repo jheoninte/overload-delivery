@@ -18,6 +18,8 @@ import { PokiBridge, loadPokiSdk } from './sdk/poki';
 import { nativeApp, nativeBuild } from './platform/runtime';
 import { installLifecycle } from './platform/lifecycle';
 import { App } from '@capacitor/app';
+import { registerPlugin } from '@capacitor/core';
+import { NativeGoogleApi, gameEvent, type GooglePlugin } from './sdk/google';
 import { BRAKE_ICON, COIN_ICON, GAS_ICON, renderCoinLine } from './game/ui/icons';
 
 document.body.classList.toggle('ios-app', nativeBuild);
@@ -34,11 +36,15 @@ try { browserStorage = localStorage; } catch { /* Storage may be unavailable in 
 const progress = new ProgressStore(browserStorage);
 const game = new Sandbox(STAGES[0]!, progress.data.levels);
 let run = progress.begin(game.stage.id), settled = false;
+let failedRun = -1;
 const renderer = new Renderer(canvas);
 const sound = new SoundEngine();
 const gameAudio = new GameAudio(sound);
 try { sound.setUserMuted(localStorage.getItem('overload-delivery.sound.v1') === 'muted'); } catch { /* Preference is session-only when storage is denied. */ }
-const sdk = new PokiBridge(() => nativeBuild ? undefined : window.PokiSDK, !nativeBuild && debugUI && import.meta.env.VITE_POKI_SDK !== 'true', (muted) => sound.setMuted(muted));
+const google = nativeApp ? registerPlugin<GooglePlugin>('GameServices') : undefined;
+const nativeGoogle = google ? new NativeGoogleApi(google) : undefined;
+const track = (name: string, parameters: Record<string, unknown>) => gameEvent(google, name, parameters);
+const sdk = new PokiBridge(() => nativeBuild ? nativeGoogle : window.PokiSDK, !nativeBuild && debugUI && import.meta.env.VITE_POKI_SDK !== 'true', (muted) => sound.setMuted(muted));
 const clock = new FixedClock();
 const keys = new Set<string>();
 const pedals = new Map<number, number>();
@@ -160,7 +166,8 @@ element<HTMLInputElement>('wireframe').addEventListener('change', (event) => {
 });
 
 let resumeAfterGarage = false, nextAfterGarage = 0;
-const garage = new Garage(progress, () => {
+const garage = new Garage(progress, (part) => {
+  if (part) track('upgrade_purchase', { part, upgrade_level: progress.data.levels[part], coins: progress.data.coins });
   clearInput(); game.installUpgrades(progress.data.levels); run = progress.begin(game.stage.id); settled = false;
   consolationNotice = null;
   renderer.camera.reset(); renderer.invalidate(); tuneUI(); updateUI();
@@ -189,6 +196,7 @@ async function requestDoubleReward(): Promise<void> {
   updateUI();
   await sound.unlock();
   const pending = sdk.requestReward(); updateUI(); const outcome = await pending;
+  track('reward_result', { placement: 'double', outcome });
   const credited = outcome === 'rewarded' || outcome === 'practice' ? progress.claimDouble(receipt.id, outcome) : null;
   rewardRequest = false; clock.reset(); lastFrame = performance.now();
   garage.updateRewardState(sdk.state); garage.open(progress.data.lastReceipt ?? undefined, next > 0 && game.arrived);
@@ -207,6 +215,7 @@ async function requestRewind(): Promise<void> {
   await sound.unlock();
   const pending = sdk.requestRewindReward(); updateUI();
   const outcome = await pending;
+  track('reward_result', { placement: 'rewind', outcome });
   rewindRequest = false;
   if (world !== game.world || game.mode !== 'failed') return;
   clearInput(); clock.reset(); lastFrame = performance.now();
@@ -281,6 +290,7 @@ go.addEventListener('click', () => {
   if (!paused && game.arrived && game.stage.id < 15) { loadStage(game.stage.id + 1); return; }
   if (paused || !game.startDriving()) return;
   consolationNotice = null;
+  track('level_start', { level: game.stage.id, cargo: game.loadedCargo().length });
   clearInput();
   canvas.focus({ preventScroll: true });
   updateUI();
@@ -315,6 +325,36 @@ element('settings').addEventListener('click', () => setPaused(true));
 element('paused').firstElementChild!.append(element('restart'));
 if (nativeBuild) {
   element('restart').insertAdjacentHTML('afterend', '<nav class="app-links"><a id="app-privacy" href="https://www.comino.app/girl-privacy" target="_blank" rel="noopener noreferrer" data-i18n-text="Privacy policy">Privacy policy</a><a href="mailto:cs@comino.app" data-i18n-text="Contact support">Contact support</a></nav>');
+}
+if (nativeBuild) {
+  element('restart').insertAdjacentHTML('afterend', '<section class="google-settings"><label class="analytics-choice"><input id="analytics-choice" type="checkbox" disabled><span data-i18n-text="Share usage analytics">Share usage analytics</span></label><small data-i18n-text="Optional gameplay statistics. You can turn this off anytime.">Optional gameplay statistics. You can turn this off anytime.</small><button id="ad-privacy" type="button" hidden data-i18n-text="Ad privacy choices">Ad privacy choices</button><p id="google-status" role="status"></p></section>');
+  const choice = element<HTMLInputElement>('analytics-choice');
+  const privacy = element<HTMLButtonElement>('ad-privacy');
+  const status = element('google-status');
+  const refresh = async () => {
+    if (!google?.getSettings) return;
+    try {
+      const state = await google.getSettings();
+      choice.checked = state.analyticsEnabled; choice.disabled = false;
+      privacy.hidden = !state.privacyRequired;
+      status.textContent = state.testAds ? t('Test ads enabled') : '';
+    } catch { choice.disabled = true; }
+  };
+  choice.addEventListener('change', async () => {
+    choice.disabled = true;
+    try { await google?.setAnalytics?.({ enabled: choice.checked }); }
+    catch { status.textContent = t('Please try again'); }
+    await refresh();
+  });
+  privacy.addEventListener('click', async () => {
+    privacy.disabled = true;
+    try { await google?.showPrivacyOptions?.(); }
+    catch { status.textContent = t('Please try again'); }
+    finally { privacy.disabled = false; await refresh(); }
+  });
+  element('settings').addEventListener('click', () => { void refresh(); });
+  window.addEventListener('languagechange', () => { void refresh(); });
+  void refresh();
 }
 element('resume').addEventListener('click', () => setPaused(false));
 rotateButton.addEventListener('pointerdown', (event) => {
@@ -448,12 +488,16 @@ function frame(now: number): void {
   gameAudio.bind(game);
   const alpha = canStep ? clock.advance(elapsed, () => game.step(input())) : 1;
   gameAudio.update(game, paused || sdk.adPending, input().throttle);
+  if (game.mode === 'failed' && failedRun !== run) {
+    failedRun = run; track('level_end', { level: game.stage.id, success: 0, reason: game.failureReason });
+  }
   if (game.mode === 'failed' && !failure.dialog.open && !rewindRequest) {
     clearInput(); clock.reset(); sdk.setGameplay(false); sound.silenceGameplay();
     failure.open(game.failureReason!); updateUI();
   }
   if (game.arrived && !settled) {
     settled = true;
+    track('level_end', { level: game.stage.id, success: 1, cargo: game.deliveredItems.length });
     const reward = progress.settle(run, game.stage.id, game.stage.baseReward, game.deliveredItems);
     updateUI(); if (reward) { openGarage(reward); sound.playDeliveryCombo(reward.delivered); }
   }

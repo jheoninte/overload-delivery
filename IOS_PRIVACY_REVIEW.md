@@ -1,34 +1,29 @@
 # iOS 개인정보 검토
 
-기준일: 2026-12-03. 대상: `com.interest.overloaddelivery`의 현재 광고 없는 iOS 빌드.
+기준일: 2026-12-03. 대상: `com.interest.overloaddelivery`의 Google SDK 연동 빌드. 이전 광고·분석 SDK 없는 빌드의 “Data Not Collected” 제안은 폐기한다.
 
-## 제공된 정책 확인
+정책 URL: https://www.comino.app/girl-privacy · 지원: cs@comino.app. 기존 공통 정책은 광고·분석·단말 식별자·플레이 기록 및 앱별 외부 SDK 사용을 설명한다. 외부 정책 사이트를 수정하지 않았다.
 
-URL: https://www.comino.app/girl-privacy
+| 데이터 | 현재 처리 |
+|---|---|
+| 코인·업그레이드·정산·언어·소리 저장 | 기존 WebKit localStorage 유지. 클라우드 저장 없음 |
+| 플레이 통계 | 설정에서 선택적으로 켜면 Firebase Analytics로 코스 시작/완료, 업그레이드, 광고 결과 전송. 언제든 끄면 수집 비활성화 및 Analytics 데이터 초기화 |
+| 광고 | 사용자가 되감기·2배를 요청할 때 Google Mobile Ads와 UMP 사용. 현재 TestFlight는 테스트 광고. SDK 완료 콜백만 보상 인정 |
+| 식별자 | FirebaseAnalyticsCore, IDFV 수집 비활성화, 개발자 user ID 설정 없음. AdMob publisher first-party ID 비활성화. SDK의 앱 범위 식별자 처리가 완전히 없다는 주장은 하지 않음 |
+| 위치 | 위치 권한 요청 없음, SDK 위치 권한 기반 수집 비활성화. 광고 네트워크는 IP로 대략적인 위치를 추정할 수 있음 |
+| 광고 상호작용·진단 | Google SDK가 광고 노출/시청·성능·오류 등을 처리할 수 있음 |
+| 계정·구매·Crashlytics | 추가하지 않음. SDK 자체 진단과 별개 |
+| 문의 | 사용자가 메일 앱에서 보낸 주소·본문은 지원 업무에 사용될 수 있음 |
 
-공개 페이지는 COMINO株式会社의 게임 및 관련 서비스 전반을 대상으로 한다. 단말 정보, 식별자, 플레이 기록, 광고, 결제, 계정 연동, 문의 정보를 설명하고, 외부 서비스 사용 여부는 앱마다 다르다고 명시한다. 대표자 JUN IENTAE, 문의 cs@comino.app도 확인했다. 페이지를 수정하거나 새 정책을 게시하지 않았다.
+UMP는 매 실행과 광고 요청에서 최신 동의 정보를 확인하고, 필요한 동의 화면과 설정의 재선택 진입점을 제공한다. 개인정보 동의와 광고 참여는 선택 사항이다. 광고 요청은 비개인화(PPT disabled, npa=1), 콘텐츠 등급 G를 사용한다. ATT 요청이나 IDFA 동의 획득은 하지 않는다. 이 설정이 광고 SDK의 모든 네트워크 전송을 없애는 것은 아니다.
 
-## 현재 구현과의 대조
+앱 매니페스트에는 ProductInteraction, AdvertisingData, DeviceID, CoarseLocation, CrashData, PerformanceData, OtherDiagnosticData와 광고/분석 목적을 기록했다. 네이티브 분석 선호 저장을 위한 UserDefaults 이유 `CA92.1`을 추가했다. Firebase·AdMob·UMP 등 SDK 매니페스트가 아카이브에 포함되는지도 검증한다. App Privacy 설문은 매니페스트와 별개다.
 
-| 데이터/기능 | 이 iOS 빌드의 처리 |
-| --- | --- |
-| 코인·업그레이드·마지막 정산 | WebKit localStorage, 개발자 서버 전송 없음 |
-| 언어·소리 선택 | WebKit localStorage, 개발자 서버 전송 없음 |
-| OS 언어 | 표시 언어 선택에 사용, 서버 전송 없음 |
-| 광고 식별자·광고 시청 | 광고 SDK 없음, IDFA 접근 없음 |
-| 분석·크래시 수집 | 개발자 분석/크래시 SDK 없음. Apple 자체 진단 기능과 개발자 수집을 구분 |
-| 계정·Game Center·인앱결제 | 구현하지 않음 |
-| 문의 | 사용자가 메일 앱에서 보내는 이메일 주소·본문은 지원 업무에 사용될 수 있음 |
-| 개인정보 링크 | 사용자가 열면 외부 웹사이트가 동작. 사이트의 별도 처리와 앱 기본 플레이를 구분 |
+App Store Connect의 기존 “Data Not Collected” 초안을 수집 7개 유형으로 갱신했다. 광고/분석 목적, 위치·식별자·사용기록은 연결됨, 진단은 연결 안 됨, 모든 항목은 추적에 사용 안 함으로 저장했다. 공개하지 않았으며 정식 제출 전에 최종 검토한다. 현재 TestFlight 테스트 범위와 정식 App Store 출시 심사 제출을 구분한다.
 
-앱 `PrivacyInfo.xcprivacy`는 추적 없음, 수집 항목 없음, required-reason API 사용 항목 없음으로 현재 소스에 맞춰 작성했다. Capacitor core/Cordova에 포함된 SDK 매니페스트도 존재한다. 이 앱은 Preferences/UserDefaults 플러그인을 쓰지 않는다. 향후 SDK나 네이티브 API를 추가하면 필요한 이유 코드·SDK 서명·매니페스트·App Privacy를 다시 검토한다.
+공식 대조 자료:
+- https://developers.google.com/admob/ios/privacy/data-disclosure
+- https://firebase.google.com/docs/ios/app-store-data-collection
+- https://firebase.google.com/docs/analytics/ios/configure-data-collection
 
-App Store Connect의 “Data Not Collected”는 현재 앱 런타임에서 개발자에게 전송하는 데이터가 없다는 소스 검토를 바탕으로 한 제안이다. 최종 서명 아카이브·네트워크 동작·문의 흐름·웹사이트·Apple 정의를 확인한 뒤 소유자가 제출한다. 특히 자발적 고객지원 정보가 선택적 수집 예외에 해당하는지 검토한다. 개인정보 매니페스트는 App Privacy 설문을 대신하지 않는다.
-
-현재 ATT 권한 요청은 하지 않는다. 일반 OS 암호화만 사용하는 구성으로 `ITSAppUsesNonExemptEncryption=false`를 설정했다. 별도 비면제 암호화 기능/SDK를 도입하면 수출 규정 답변을 다시 확인한다.
-
-## 정책에 덧붙일 수 있는 앱별 문안 — 미게시 초안
-
-Overload Delivery（iOS版）について：現在のバージョンには、広告配信、アクセス解析、アプリ内課金、アカウント連携のSDKは含まれていません。ゲームの進行状況、言語およびサウンド設定は端末内に保存され、当社のサーバーには送信されません。アプリを削除すると端末内のデータが失われる場合があります。サポート窓口にメールでお問い合わせいただいた場合、送信されたメールアドレスとお問い合わせ内容を対応のために利用します。お問い合わせ：cs@comino.app。
-
-위 문안을 기존 공통 정책에 반영할지는 사이트 소유자가 결정한다. App Store 제출 전에 이 앱의 데이터 처리와 정책 문구가 일치해야 한다. 개인 키·인증서·프로비저닝 파일·App Store Connect API 키는 문서나 저장소에 포함하지 않는다.
+일반 OS 암호화만 사용하므로 `ITSAppUsesNonExemptEncryption=false`를 유지한다. 인증서·개인 키·서비스 계정·OAuth 토큰은 저장소에 넣지 않는다. 식별자, 콘솔 링크, 검증 결과와 남은 실기기/지역별 검증은 GOOGLE_SERVICES.md를 따른다.

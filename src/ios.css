@@ -160,3 +160,10 @@ body.ios-app {
   .ios-app .help p { font-size: 14px; }
   .ios-app .garage-header { position: static; margin: 0; padding-top: 0; background: transparent; box-shadow: none; }
 }
+
+.ios-app .google-settings { display:grid; gap:8px; margin:12px 0; text-align:left; }
+.ios-app .analytics-choice { display:flex; align-items:center; gap:10px; min-height:44px; cursor:pointer; }
+.ios-app .analytics-choice input { width:24px; height:24px; accent-color:var(--accent, #eebf5b); flex-shrink:0; }
+.ios-app .google-settings small { font:inherit; font-size:12px; line-height:1.5; opacity:.9; }
+.ios-app .google-settings p { font-size:12px; margin:0; }
+.ios-app .google-settings button { min-height:44px; }

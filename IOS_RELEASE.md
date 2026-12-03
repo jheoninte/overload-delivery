@@ -9,7 +9,7 @@
 - 웹 빌드는 `dist/`, iOS 빌드는 `dist-ios/`로 분리했다. 앱에는 로컬 리소스를 복사하며 원격 개발 서버 URL이 없다. 저장 origin은 `capacitor://localhost`로 유지한다.
 - iPhone/iPad, iOS 15 이상, 세로/가로 화면을 지원하도록 구성했다. 상태 표시줄을 숨기고 기존 안전 영역 처리가 짧은 가로 화면에서도 유지되도록 수정했다.
 - 네이티브 appStateChange와 document visibility/pagehide를 함께 처리한다. 비활성화 시 입력·화물 드래그·물리·렌더링·게임 소리를 멈춘다. 복귀 시 시간 누적을 버리고 사용자가 계속하기를 눌러야 주행을 재개한다. 첫 네이티브 실행에서도 앱 상태 확인 중에는 일시정지한다.
-- iOS 빌드와 네이티브 런타임은 Poki SDK를 로드/호출하지 않는다. `VITE_POKI_SDK=true`나 `?debug=1`로 네이티브 개발 무료 광고 보상을 켤 수 없다. 현재 네이티브 광고 SDK가 없으므로 되감기와 결과2배 광고 보상은 사용할 수 없다. 코인·업그레이드·15개 코스의 기존 정산 정책은 유지한다.
+- iOS 빌드와 네이티브 런타임은 Poki SDK를 로드/호출하지 않는다. `VITE_POKI_SDK=true`나 `?debug=1`로 네이티브 개발 무료 광고 보상을 켤 수 없다. 공식 Google Mobile Ads 네이티브 SDK로 되감기와 결과2배를 연결했다. TestFlight 빌드3은 테스트 광고를 사용한다. 코인·업그레이드·15개 코스의 기존 정산 정책은 유지한다.
 - 사용자 제공 배송 상자 이미지의 iOS용 크기별 아이콘 16개(40~1024px)를 AppIcon asset catalog에 연결했다. 모두 불투명 RGB PNG이며 1024px App Store 아이콘을 포함한다. 런치 이미지는 기존 게임 로고를 유지한다. 앱 PrivacyInfo.xcprivacy, 런타임 라이선스, 설정의 개인정보처리방침과 고객 지원 링크를 제공한다.
 - npm 개발 도구 tar 의존성을 8.1.0으로 override했다. 설치 시 보고된 취약점을 해소했고 Capacitor 프로젝트 생성·sync가 이 버전으로 실행되었다.
 
@@ -66,7 +66,7 @@ xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release \
 
 ## 개인정보·스토어 자료
 
-사용자 제공 URL은 https://www.comino.app/girl-privacy 이고 지원 이메일은 cs@comino.app 이다. 2026-12-03 본문 확인: COMINO 게임 전반의 정책이며 외부 SDK는 앱에 따라 다르다고 명시한다. 현재 앱은 광고·분석·구매·계정 SDK가 없고 앱 데이터는 로컬 WebKit 저장소에 있다. 이메일 문의 시 사용자가 보내는 정보는 별도다. 세부 내용과 앱별 보충 문안은 `IOS_PRIVACY_REVIEW.md`에 기록했다.
+사용자 제공 URL은 https://www.comino.app/girl-privacy 이고 지원 이메일은 cs@comino.app 이다. 2026-12-03 본문 확인: COMINO 게임 전반의 정책이며 외부 SDK는 앱에 따라 다르다고 명시한다. 광고·선택적 분석 SDK가 추가되었으며 게임 저장은 로컬 WebKit 저장소에 있다. 이메일 문의 시 사용자가 보내는 정보는 별도다. 세부 내용과 앱별 보충 문안은 `IOS_PRIVACY_REVIEW.md`에 기록했다.
 
 Windows에서 수행한 웹 빌드·테스트·프로젝트 생성은 Xcode 아카이브 성공, 실기기 검증, 실제 광고 송출 또는 App Store 승인을 의미하지 않는다.
 
@@ -81,3 +81,7 @@ Windows에서 수행한 웹 빌드·테스트·프로젝트 생성은 Xcode 아�
 Apple 연령 설문 결과4+(대한민국 전체)를 저장했다. 정책 URL은 저장했고, 데이터 수집 안 함은 초안 저장만 했으며 개인정보 표시는 게시하지 않았다. 가격/지역, 저작권/콘텐츠 권한 선언과 최종 빌드/실기기 스크린샷은 남아 있다. 서명·TestFlight 업로드·심사 제출은 수행하지 않았다.
 
 지원 페이지 접속은 최초 자동 승인 심사에서 거절되었으나, 이후 사용자가 명시적으로 승인했다. COMINO 공통 문의 페이지 `https://www.comino.app/contactus`의 문의 양식·회사 연락처를 확인하고 영어(미국)·한국어 지원 URL로 저장했다. 문의 양식 제출이나 사이트 변경은 하지 않았다. 관리 URL과 상세 상태는 `IOS_STORE_METADATA.md`, `artifacts/ios-store-registration.json`을 참고한다.
+
+## Google SDK 후속 연동 — 2026-12-03
+
+위 초기 등록 기록 이후 Firebase/GA4/AdMob를 연결했다. 설정과 검증 근거는 `GOOGLE_SERVICES.md`에 기록했다. 개인정보 초안은 7개 수집 항목으로 갱신했다. 정식 App Store 제출 전 최종 검토·공개가 필요하다. TestFlight는 빌드3으로 배포한다.

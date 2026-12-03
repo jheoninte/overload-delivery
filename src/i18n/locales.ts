@@ -5,6 +5,11 @@ export type Language = typeof LANGUAGES[number];
 export const LANGUAGE_NAMES: Record<Language, string> = { en: 'English', fr: 'Français', it: 'Italiano', de: 'Deutsch', es: 'Español', tr: 'Türkçe', ko: '한국어' };
 // English keys; columns: French, Italian, German, Spanish, Turkish, Korean.
 export const MESSAGES = {
+  'Share usage analytics': ['Partager les statistiques', 'Condividi statistiche', 'Nutzungsstatistik teilen', 'Compartir estadísticas', 'Kullanım istatistiklerini paylaş', '사용 통계 공유'],
+  'Optional gameplay statistics. You can turn this off anytime.': ['Statistiques facultatives. Désactivables à tout moment.', 'Statistiche facoltative. Puoi disattivarle in ogni momento.', 'Freiwillige Spielstatistik. Jederzeit abschaltbar.', 'Estadísticas opcionales. Puedes desactivarlas cuando quieras.', 'İsteğe bağlı oyun istatistikleri. İstediğiniz zaman kapatabilirsiniz.', '선택 사항인 플레이 통계입니다. 언제든 끌 수 있습니다.'],
+  'Ad privacy choices': ['Confidentialité des annonces', 'Privacy degli annunci', 'Datenschutz für Werbung', 'Privacidad de anuncios', 'Reklam gizlilik tercihleri', '광고 개인정보 선택'],
+  'Test ads enabled': ['Annonces de test activées', 'Annunci di prova attivi', 'Testwerbung aktiviert', 'Anuncios de prueba activados', 'Test reklamları etkin', '테스트 광고 사용 중'],
+  'Please try again': ['Veuillez réessayer', 'Riprova', 'Bitte erneut versuchen', 'Inténtalo de nuevo', 'Lütfen tekrar deneyin', '다시 시도해 주세요'],
   'Stage': ['Étape', 'Tappa', 'Strecke', 'Etapa', 'Bölüm', '코스'],
   'Garage': ['Garage', 'Officina', 'Werkstatt', 'Taller', 'Garaj', '정비실'],
   'Coins': ['Pièces', 'Monete', 'Münzen', 'Monedas', 'Altın', '코인'],

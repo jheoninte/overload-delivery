@@ -1,0 +1,29 @@
+2026-12-03 17:27:59.295 App[1331:9354453] DiskCookieStorage changing policy from 2 to 0, cookie file: file:///Users/jheoninte/Library/Developer/CoreSimulator/Devices/9D6C6994-447F-4F36-A267-7EB518C42E66/data/Containers/Data/Application/0B8BA6CB-4CFF-4748-95AF-127124AEC099/Library/Cookies/com.interest.overloaddelivery.binarycookies
+⚡️  Loading app at capacitor://localhost...
+2026-12-03 17:28:00.218 App[1331:9354453] void * _Nullable NSMapGet(NSMapTable * _Nonnull, const void * _Nullable): map table argument is NULL
+⚡️  WebView loaded
+⚡️  To Native ->  GameServices getSettings 33934974
+⚡️  To Native ->  App addListener 33934975
+⚡️  To Native ->  GameServices initialize 33934976
+⚡️  To Native ->  App getState 33934977
+⚡️  TO JS {"privacyRequired":false,"analyticsEnabled":false,"testAds":true}
+⚡️  TO JS {"ready":true}
+⚡️  TO JS {"isActive":true}
+⚡️  To Native ->  GameServices setAnalytics 33934978
+2026-12-03 17:29:28.258 App[1331:9354453] [GameServices] analytics collection enabled
+⚡️  TO JS undefined
+⚡️  To Native ->  GameServices getSettings 33934979
+⚡️  TO JS {"analyticsEnabled":true,"privacyRequired":false,"testAds":true}
+⚡️  To Native ->  GameServices logEvent 33934980
+2026-12-03 17:29:51.019 App[1331:9354453] [GameServices] analytics event level_start
+⚡️  TO JS undefined
+⚡️  To Native ->  GameServices logEvent 33934981
+2026-12-03 17:30:15.386 App[1331:9354453] [GameServices] analytics event level_end
+⚡️  TO JS undefined
+⚡️  To Native ->  GameServices showRewarded 33934982
+2026-12-03 17:30:26.402 App[1331:9354453] [GameServices] presenting TEST rewarded ad
+2026-12-03 17:30:34.345 App[1331:9354453] [GameServices] SDK earned-reward callback
+⚡️  TO JS {"rewarded":true}
+⚡️  To Native ->  GameServices logEvent 33934983
+2026-12-03 17:30:42.567 App[1331:9354453] [GameServices] analytics event reward_result
+⚡️  TO JS undefined

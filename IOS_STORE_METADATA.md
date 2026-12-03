@@ -1,3 +1,7 @@
+# Google SDK 후속 변경 안내
+
+2026-12-03: 아래 초기 등록 문안의 SDK 없음/데이터 수집 안 함 설명은 폐기한다. 현재 Firebase Analytics는 선택적 동의 후 수집하며 AdMob 보상 광고를 사용한다. TestFlight 빌드3은 테스트 광고다. App Privacy는 7개 수집 항목 초안으로 갱신했으며 공개 전이다. 정식 제출 전 심사 문안을 `GOOGLE_SERVICES.md`, `IOS_PRIVACY_REVIEW.md` 기준으로 갱신해야 한다.
+
 # App Store 제출 자료 — 검토용 초안
 
 기준일: 2026-12-03. App Store Connect에 앱을 생성하고 영어·한국어 메타데이터와 심사 연락처를 저장했다. 실제 빌드 업로드·심사 제출은 아직 하지 않았다. 게임에 없는 광고·클라우드 저장·결제·보상 지급을 홍보하지 않는다.
