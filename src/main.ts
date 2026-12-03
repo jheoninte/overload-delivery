@@ -1,4 +1,5 @@
 import './style.css';
+import './ios.css';
 import { t, number, getLanguage, initializeLanguage, setLanguage, applySdkLanguage, translateDocument, LANGUAGES, LANGUAGE_NAMES, stageName, type Language } from './i18n/locales';
 initializeLanguage();
 const debugUI = import.meta.env.DEV && new URLSearchParams(location.search).get('debug') === '1';
@@ -17,6 +18,9 @@ import { PokiBridge, loadPokiSdk } from './sdk/poki';
 import { nativeApp, nativeBuild } from './platform/runtime';
 import { installLifecycle } from './platform/lifecycle';
 import { App } from '@capacitor/app';
+import { BRAKE_ICON, COIN_ICON, GAS_ICON, renderCoinLine } from './game/ui/icons';
+
+document.body.classList.toggle('ios-app', nativeBuild);
 
 function element<T extends HTMLElement>(id: string): T {
   const target = document.getElementById(id);
@@ -53,6 +57,11 @@ for (const type of ['contextmenu', 'selectstart', 'dblclick'] as const) {
 const stageSelect = element<HTMLSelectElement>('stage-select');
 const garageButton = element<HTMLButtonElement>('garage-open');
 const soundButton = element<HTMLButtonElement>('sound-toggle');
+if (nativeBuild) {
+  garageButton.querySelector('svg')!.outerHTML = COIN_ICON;
+  gas.querySelector('svg')!.outerHTML = GAS_ICON;
+  reverse.querySelector('svg')!.outerHTML = BRAKE_ICON;
+}
 for (const type of ['pointerdown', 'keydown'] as const) window.addEventListener(type, (event) => {
   if (event.isTrusted && !sdk.adPending) void sound.unlock();
 }, { capture: true });
@@ -226,6 +235,7 @@ function updateUI(): void {
   document.body.classList.toggle('later-stage', game.stage.id > 3);
   const loaded = game.loadedCargo().length;
   element('coins').textContent = number(progress.data.coins);
+  if (nativeBuild) garageButton.setAttribute('aria-label', `${t('Garage')} · ${number(progress.data.coins)} ${t('Coins')}`);
   element('save-status').textContent = progress.persistent ? '' : t('Save unavailable · this session only');
   garageButton.disabled = !loading && !game.arrived;
   if (garage.dialog.open) garage.updateRewardState(sdk.state);
@@ -255,6 +265,10 @@ function updateUI(): void {
   element('help-text').textContent = loading
     ? game.packer.dragging ? t(game.packer.dragging.isValidDrop ? 'Release to load' : 'Find a clear space in the truck') : loaded ? t('{mult}× load · {coins} coins on arrival', { mult: estimate.stackMult.toFixed(1), coins: number(estimate.total) }) : t('Drag a parcel onto the truck')
     : t(game.arrived ? 'Visit the garage or try the next stage' : 'Keep your cargo aboard');
+  if (nativeBuild && loading) {
+    if (consolationNotice !== null) renderCoinLine(element('help-title'), t('Consolation'), consolationNotice, '+');
+    if (!game.packer.dragging && loaded) renderCoinLine(element('help-text'), `${t('On arrival')} · ${estimate.stackMult.toFixed(1)}×`, estimate.total);
+  }
   gas.disabled = reverse.disabled = (game.mode !== 'driving' && game.mode !== 'recovery') || paused || game.arrived || sdk.adPending;
   rotateButton.disabled = !game.grabbed || paused;
   rotateButton.hidden = !game.grabbed;

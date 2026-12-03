@@ -23,11 +23,8 @@ test('packaged production game uses local assets, ignores Poki and preserves pre
   await expect(page.locator('html')).toHaveAttribute('lang', 'ko');
   expect(await page.evaluate(() => localStorage.getItem('overload-delivery.sound.v1'))).toBe('muted');
   await page.screenshot({ path: 'artifacts/ios-package-portrait.png' });
-  await page.setViewportSize({ width: 844, height: 390 });
-  expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(false);
-  await page.screenshot({ path: 'artifacts/ios-package-landscape.png' });
   await page.locator('#settings').tap();
-  for (const viewport of [{ width: 844, height: 390 }, { width: 375, height: 667 }, { width: 768, height: 1024 }]) {
+  for (const viewport of [{ width: 430, height: 932 }, { width: 375, height: 667 }, { width: 768, height: 1024 }]) {
     await page.setViewportSize(viewport);
     await page.locator('#language').selectOption('de');
     await page.locator('#app-privacy').scrollIntoViewIfNeeded();

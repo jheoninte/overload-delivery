@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { nativeBuild } from '../../platform/runtime';
 
 export const PALETTE = {
   truck: '#e45c39', outline: '#263e3a', cargo: '#bd8d54', tape: '#ead6a8',
@@ -65,9 +66,9 @@ export function signTexture(top: string, bottom: string, bg = '#234b43', ink = '
 }
 
 export const materials = {
-  paint: new THREE.MeshStandardMaterial({ color: PALETTE.truck, roughness: 0.42, metalness: 0.12 }),
+  paint: new THREE.MeshStandardMaterial({ color: nativeBuild ? '#fa682e' : PALETTE.truck, roughness: nativeBuild ? .3 : .42, metalness: 0.12 }),
   paintDark: new THREE.MeshStandardMaterial({ color: '#ac3d2d', roughness: 0.55, metalness: 0.15 }),
-  cream: new THREE.MeshStandardMaterial({ color: '#ebd9b1', roughness: 0.55 }),
+  cream: new THREE.MeshStandardMaterial({ color: nativeBuild ? '#fff0cf' : '#ebd9b1', roughness: 0.55 }),
   // No environment map: keep enough diffuse light for shaded metal to read.
   steel: new THREE.MeshStandardMaterial({ color: '#536963', roughness: 0.55, metalness: 0.28 }),
   silver: new THREE.MeshStandardMaterial({ color: '#bbc4b4', roughness: 0.38, metalness: 0.35 }),

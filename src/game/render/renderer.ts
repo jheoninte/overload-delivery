@@ -10,6 +10,7 @@ import { createCargoModel, createSuspension, poseSuspension, createTruckModel, c
 import { createEnvironment } from './environment';
 import { Effects } from './effects';
 import { disposeTree } from './materials';
+import { nativeBuild } from '../../platform/runtime';
 export { PALETTE } from './materials';
 
 export class Renderer {
@@ -48,11 +49,12 @@ export class Renderer {
     this.gl.setClearColor('#b3c9b2');
     this.gl.outputColorSpace = THREE.SRGBColorSpace;
     this.gl.toneMapping = THREE.ACESFilmicToneMapping;
-    this.gl.toneMappingExposure = 1.08;
+    this.gl.toneMappingExposure = nativeBuild ? 1.05 : 1.08;
     this.gl.shadowMap.enabled = true;
     this.gl.shadowMap.type = THREE.PCFShadowMap;
     this.scene.fog = new THREE.Fog('#c8d2b4', 33, 95);
-    this.scene.add(new THREE.HemisphereLight('#dce8d6', '#6b573d', 2.25));
+    this.scene.add(new THREE.HemisphereLight(nativeBuild ? '#e3f1ff' : '#dce8d6', '#6b573d', nativeBuild ? 1.5 : 2.25));
+    if (nativeBuild) { this.sun.color.set('#fff1dc'); this.sun.intensity = 2.5; }
     this.sun.castShadow = true;
     this.sun.shadow.mapSize.setScalar(canvas.clientWidth < 700 ? 1024 : 2048);
     this.sun.shadow.camera.left = -17; this.sun.shadow.camera.right = 17;

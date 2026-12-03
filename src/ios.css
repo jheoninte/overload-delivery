@@ -1,0 +1,161 @@
+/* iOS miniature: enamel controls, warm paper and moulded amber action keys. */
+body.ios-app {
+  --panel: #174e49; --ink: #163e38; --paper: #fff3d6; --muted: #dae5cd;
+  --enamel: linear-gradient(155deg, #377c70 0%, #1e5c55 38%, #103f3e 100%);
+  --amber: linear-gradient(180deg, #ffe18a 0%, #ffbc38 12%, #ff9e1c 85%, #ed7b12 100%);
+  --rim: #f7e4b4; --button-depth: #aa4d12;
+  --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px); --safe-right: env(safe-area-inset-right, 0px);
+  --top-edge: max(20px, calc(var(--safe-top) + 12px));
+  --bottom-edge: max(20px, calc(var(--safe-bottom) + 12px));
+  --left-edge: max(16px, calc(var(--safe-left) + 12px));
+  --right-edge: max(16px, calc(var(--safe-right) + 12px));
+  --pedal-width: clamp(84px, 25vw, 108px);
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+.ios-app :is(.stage-picker, .wallet-bar button, .top-controls .icon-button) {
+  background: var(--enamel); border: 2px solid var(--rim); border-radius: 16px;
+  box-shadow: inset 0 0 0 2px #ffffff24, inset 0 3px 4px #ffffff38, 0 3px 0 #bda475, 0 6px 8px #143d3c3d;
+  text-shadow: 0 2px 2px #082d32aa;
+}
+.ios-app .brand h1 {
+  font-size: clamp(23px, 3.1vw, 40px); line-height: .94; letter-spacing: -1.2px;
+  -webkit-text-stroke: 1px #153f46; paint-order: stroke fill;
+  text-shadow: 2px 2px 0 #143e44, -2px -1px 0 #143e44, 0 4px 0 #12373a, 0 7px 4px #133b3c55;
+}
+.ios-app h1 span { color: #ffc450; }
+.ios-app .stage-picker { min-height: 50px; }
+.ios-app .stage-picker select { font-weight: 850; }
+.ios-app .delivery-progress { height: 10px; border: 1px solid #fff5d5; background: #184f6d44; box-shadow: inset 0 1px 3px #17445844; }
+.ios-app .delivery-progress i { background: linear-gradient(#ffdb74, #ff9f24); }
+.ios-app .stage-info { color: #143d42; font-size: 15px; }
+.ios-app .dashboard {
+  background: var(--enamel); border: 2px solid #87d3ba; border-radius: 24px;
+  box-shadow: inset 0 0 0 3px #ffffff15, inset 0 3px 4px #ffffff50, 0 5px 0 #123a37, 0 9px 16px #193e3455;
+  gap: 12px; padding: 14px;
+}
+.ios-app .cargo-status { padding: 12px; background: #0c393a88; border: 1px solid #79a492; border-radius: 15px; box-shadow: inset 0 2px 5px #06292c77; }
+.ios-app .help {
+  display: flex; align-items: center; justify-content: center; gap: 16px; text-align: left;
+  color: var(--ink); background: radial-gradient(ellipse at 35% 0, #fffdf1, #f5e4bf);
+  border: 3px solid #fff8de; border-radius: 24px; padding: 18px 22px;
+  box-shadow: inset 0 0 0 2px #ddc79d, 0 4px 0 #b7a481, 0 8px 14px #223f3544;
+}
+.ios-app .help strong { font-weight: 900; }
+.ios-app .help p { color: #665940; font-weight: 650; }
+.ios-app .step-icon { display: block; width: 46px; height: 46px; flex-shrink: 0; border-radius: 12px; color: #fff5d7; background: var(--amber); box-shadow: inset 0 0 0 2px #ffeac1, 0 3px #b86d23; font-size: 34px; text-align: center; line-height: 46px; }
+.ios-app :is(.go-button, .garage-next, .upgrade-row button, #resume, .rewind-button) {
+  color: #253e32; background: var(--amber); border: 2px solid #fff1b2; border-radius: 16px;
+  box-shadow: inset 0 2px 2px #fff9d4, inset 0 -3px 0 #ffcd5e, 0 5px 0 var(--button-depth), 0 7px 8px #0a2a3450;
+  text-shadow: 0 1px #fff1bb88; font-weight: 850;
+}
+.ios-app .go-button:not(:disabled):hover { background: var(--amber); filter: brightness(1.05); }
+.ios-app .go-button:disabled { color: #fff8e6; background: linear-gradient(#e8b85d, #ca8a32); border-color: #fce5a6; text-shadow: 0 2px #7b4e24; box-shadow: inset 0 2px #fff0bc77, 0 4px #8a5928; }
+.ios-app :is(.garage, .failure-dialog, .pause-veil > div) {
+  background: radial-gradient(ellipse at 10% 0, #316b5c, transparent 65%), linear-gradient(155deg, #204f47, #153f3d);
+  border: 2px solid var(--rim); border-radius: 26px; padding: 20px;
+  box-shadow: inset 0 0 0 3px #ffffff13, 0 6px 0 #133b35, 0 24px 70px #0a282c77;
+}
+.ios-app :is(.garage, .failure-dialog) {
+  top: var(--top-edge); bottom: var(--bottom-edge); left: var(--left-edge); right: var(--right-edge);
+  margin: auto; width: min(500px, calc(100% - var(--left-edge) - var(--right-edge)));
+  max-height: calc(100dvh - var(--top-edge) - var(--bottom-edge));
+}
+.ios-app .garage-header { padding-bottom: 4px; align-items: center; }
+.ios-app .garage-header p { margin-bottom: 4px; }
+.ios-app .garage h2 { font-size: 27px; letter-spacing: -.6px; }
+.ios-app .garage-close { width: 46px; height: 46px; background: var(--enamel); border: 2px solid var(--rim); box-shadow: inset 0 0 0 3px #ffffff16, 0 3px #102f2e; }
+.ios-app .garage-wallet { padding: 8px 2px 12px; }
+.ios-app .garage-wallet strong { font-size: 28px; text-shadow: 0 2px #122f30; }
+.ios-app .delivery-receipt {
+  position: relative; padding: 16px 18px; margin: 0;
+  background: radial-gradient(ellipse at 25% 0, #fff9df, #efdbab); border: 2px solid #fff1c7; border-radius: 17px;
+  box-shadow: inset 0 0 0 2px #d7bd8666, 0 3px 0 #0e343255;
+}
+.ios-app .delivery-receipt h3 { font-size: 17px; }
+.ios-app .delivery-receipt p { margin: 5px 0; }
+.ios-app .delivery-receipt strong { display: block; margin: 6px 0; font-size: 35px; line-height: 1.15; letter-spacing: -.8px; }
+.ios-app .result-actions { display: grid; gap: 10px; margin: 10px 0 16px; }
+.ios-app .result-actions:has(> [hidden]):not(:has(> :not([hidden]))) { display: none; }
+.ios-app :is(.garage-next, .double-reward) { min-height: 50px; margin: 0; padding: 10px 16px; }
+.ios-app .garage-next::after { content: '➜'; margin-left: 12px; }
+.ios-app .double-reward { background: #326e5d; color: var(--paper); border: 1px solid #a9d6b4; box-shadow: inset 0 2px #ffffff26, 0 3px #10332e; }
+.ios-app .garage-note { font-size: 13px; margin: 0 0 8px; }
+.ios-app .upgrade-list { gap: 8px; }
+.ios-app .upgrade-row { padding: 12px 0; column-gap: 12px; row-gap: 0; }
+.ios-app .upgrade-icon { background: var(--enamel); border: 1px solid #7ca88c; box-shadow: inset 0 2px 3px #ffffff22, 0 3px #0c322f; }
+.ios-app .upgrade-row h3 { font-size: 20px; }
+.ios-app .upgrade-description { margin: 4px 0 8px; }
+.ios-app .upgrade-meter i { height: 7px; background: #0d3735; box-shadow: inset 0 1px 2px #061d2a66; }
+.ios-app .upgrade-meter i.filled { background: linear-gradient(#ffe49a, #eaa533); box-shadow: 0 1px #0e3532; }
+.ios-app .upgrade-look { margin: 6px 0 8px; font-size: 12px; }
+.ios-app .upgrade-row button { min-height: 46px; padding: 8px 14px; border-radius: 12px; }
+.ios-app .upgrade-row button:disabled { color: #d6dfcb; background: #3c5b50; border: 1px solid #74917d; box-shadow: inset 0 1px #ffffff22, 0 3px #143b34; text-shadow: none; }
+.ios-app .upgrade-shortfall { grid-column: 3; grid-row: 5; align-self: center; margin: 0; max-width: 120px; text-align: right; font-size: 13px; }
+.ios-app :is(.garage-done, .retry-button, .pause-veil .restart-button) { background: var(--enamel); border: 1px solid #a3c8a6; box-shadow: inset 0 2px #ffffff22, 0 3px #10332e; border-radius: 14px; }
+.ios-app .touch-controls button { background: var(--enamel); border: 2px solid var(--rim); box-shadow: inset 0 0 0 3px #ffffff18, 0 4px #133b35, 0 7px 12px #14342b55; }
+.ios-app .touch-controls #reverse {
+  background: linear-gradient(155deg, #ef7963, #c93c36 55%, #9b292c); color: #fff6e4;
+  border-color: #ffcfb8; box-shadow: inset 0 2px 2px #ffe6d877, inset 0 -3px #c33c32, 0 5px #741f29, 0 8px 12px #18372c55;
+}
+.ios-app .touch-controls #gas {
+  background: linear-gradient(155deg, #8bd083, #348b53 55%, #236b44); color: #fff8df;
+  border-color: #d2edb4; box-shadow: inset 0 2px 2px #f0ffcf88, inset 0 -3px #2e7f4c, 0 5px #154c36, 0 8px 12px #18372c55;
+}
+.ios-app .touch-controls button > span { display: none; }
+.ios-app .touch-controls .pedal-icon { width: 64px; height: 64px; fill: none; stroke: currentColor; stroke-width: 3.6; filter: drop-shadow(0 2px 0 #153e393d); }
+.ios-app .pedal-icon .pedal-symbol { fill: currentColor; stroke: none; }
+.ios-app .gas-icon .gauge-tick { stroke-width: 2.5; }
+.ios-app .gas-icon circle { fill: currentColor; stroke: none; }
+.ios-app .coin-icon { display: inline-block; width: 30px; height: 30px; flex: 0 0 auto; stroke: none; vertical-align: middle; filter: drop-shadow(0 2px 1px #67401e55); }
+.ios-app .coin-amount { display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; }
+.ios-app .coin-line { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.ios-app .help .coin-icon { width: 24px; height: 24px; }
+.ios-app .help .coin-number { font-size: 18px; }
+.ios-app .retry-button.coin-line { justify-content: center; }
+.ios-app :is(.coin-number, .garage-wallet strong, .wallet-bar b) {
+  font-family: "Arial Rounded MT Bold", -apple-system, "Apple SD Gothic Neo", sans-serif;
+  font-variant-numeric: tabular-nums; font-weight: 900; letter-spacing: -.6px;
+}
+.ios-app :is(.garage-wallet strong, .wallet-bar b) { color: #ffe29a; text-shadow: 0 2px 0 #80501d, 0 4px 3px #0c2e3570; }
+.ios-app .garage-wallet .coin-icon { width: 36px; height: 36px; }
+.ios-app .garage-wallet strong { font-size: 34px; }
+.ios-app .delivery-receipt strong.coin-amount { display: flex; justify-content: flex-start; gap: 10px; }
+.ios-app .delivery-receipt .coin-icon { width: 40px; height: 40px; }
+.ios-app .delivery-receipt .coin-number { color: #174b40; text-shadow: 0 2px 0 #fff7d4; font-size: 40px; }
+.ios-app .upgrade-row button.coin-amount { min-width: 112px; gap: 8px; }
+.ios-app .upgrade-row button .coin-number { font-size: 23px; line-height: 1.1; text-shadow: 0 1px #fff6c1; }
+.ios-app .upgrade-row button:disabled .coin-icon { filter: saturate(.35); opacity: .7; }
+.ios-app .upgrade-shortfall.coin-amount { justify-content: flex-end; gap: 4px; }
+.ios-app .upgrade-shortfall .coin-icon { width: 20px; height: 20px; }
+.ios-app .brand { top: var(--top-edge); left: var(--left-edge); }
+.ios-app .top-controls { top: var(--top-edge); right: var(--right-edge); }
+.ios-app .wallet-bar { position: fixed; top: calc(var(--top-edge) + 64px); right: var(--right-edge); }
+.ios-app .dashboard { bottom: var(--bottom-edge); left: var(--left-edge); right: var(--right-edge); }
+.ios-app .help { bottom: calc(var(--bottom-edge) + 108px); }
+.ios-app .touch-controls { bottom: var(--bottom-edge); left: var(--left-edge); right: var(--right-edge); }
+.ios-app .touch-controls button { width: var(--pedal-width); min-height: 96px; padding: 10px; }
+.ios-app:is([data-mode="driving"], [data-mode="recovery"]) .dashboard {
+  left: calc(var(--left-edge) + var(--pedal-width) + 8px); right: calc(var(--right-edge) + var(--pedal-width) + 8px);
+  bottom: var(--bottom-edge); padding: 8px 4px; min-height: 96px;
+}
+.ios-app:is([data-mode="driving"], [data-mode="recovery"]) .cargo-status { padding: 6px; }
+.ios-app:is([data-mode="driving"], [data-mode="recovery"]) .speed b { font-size: 28px; }
+.ios-app #rotate { right: var(--right-edge); bottom: calc(var(--bottom-edge) + 212px); }
+.ios-app .pause-veil { padding: var(--top-edge) var(--right-edge) var(--bottom-edge) var(--left-edge); }
+.ios-app .pause-veil > div { max-height: calc(100dvh - var(--top-edge) - var(--bottom-edge)); }
+.ios-app :is(button:not(:disabled):active, .touch-controls button.pressed) { transform: translateY(3px); filter: brightness(.95); }
+@media (max-width: 700px) {
+  .ios-app .brand h1 { width: 210px; font-size: clamp(23px, 6.4vw, 32px); margin-bottom: 18px; }
+  .ios-app .brand h1 span { display: block; padding-left: 28px; }
+  .ios-app .stage-picker { width: calc(100vw - 152px); min-height: 46px; padding: 0 8px; border-radius: 13px; }
+  .ios-app .stage-picker select { height: 44px; font-size: 16px; }
+  .ios-app .delivery-progress { width: calc(100vw - 152px); margin-top: 9px; }
+  .ios-app .dashboard { min-height: 88px; padding: 10px; gap: 8px; }
+  .ios-app .cargo-status { padding: 12px 8px; }
+  .ios-app .go-button { font-size: 16px; min-height: 56px; padding: 8px; gap: 8px; }
+  .ios-app .help { padding: 16px 14px; gap: 12px; }
+  .ios-app .help strong { font-size: 18px; }
+  .ios-app .help p { font-size: 14px; }
+  .ios-app .garage-header { position: static; margin: 0; padding-top: 0; background: transparent; box-shadow: none; }
+}

@@ -1,6 +1,8 @@
 import type { FailureReason } from '../physics/sandbox';
 import type { PokiBridge } from '../../sdk/poki';
 import { t, number } from '../../i18n/locales';
+import { nativeBuild } from '../../platform/runtime';
+import { renderCoinLine } from './icons';
 export class FailureDialog {
   readonly dialog = document.createElement('dialog');
   readonly rewind = document.createElement('button');
@@ -28,6 +30,10 @@ export class FailureDialog {
     this.rewind.disabled = !hasHistory || sdk.adPending || (sdk.state !== 'ready' && sdk.state !== 'practice');
     this.retry.disabled = sdk.adPending;
     this.retry.textContent = consolation > 0 ? t('Retry · +{coins} coins', { coins: number(consolation) }) : t('Reload cargo');
+    if (nativeBuild && consolation > 0) {
+      renderCoinLine(this.retry, t('Reload cargo'), consolation, '+');
+      this.retry.setAttribute('aria-label', t('Retry · +{coins} coins', { coins: number(consolation) }));
+    } else this.retry.removeAttribute('aria-label');
     if (sdk.state === 'unavailable') this.status.textContent = '';
   }
   message(value: string): void { this.status.textContent = value; }

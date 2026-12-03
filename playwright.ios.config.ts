@@ -5,5 +5,5 @@ export default defineConfig({
   workers: 1,
   timeout: 60_000,
   use: { baseURL: 'http://127.0.0.1:5190', viewport: { width: 390, height: 844 }, hasTouch: true, locale: 'en-US' },
-  webServer: { command: 'npm run preview:ios', url: 'http://127.0.0.1:5190', reuseExistingServer: false },
+  webServer: { command: 'npm run preview:ios', url: 'http://127.0.0.1:5190', reuseExistingServer: !process.env.CI },
 });

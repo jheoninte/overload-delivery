@@ -1,8 +1,8 @@
 {
   "bundleId": "com.interest.overloaddelivery",
-  "bytes": 1027379,
+  "bytes": 1043371,
   "files": 15,
   "checks": "PASS",
-  "nativeCompile": "PASS: Xcode 27.2 Release device archive and unsigned simulator build",
+  "nativeCompile": "NOT RUN: requires macOS/Xcode",
   "deviceTesting": "NOT RUN"
 }

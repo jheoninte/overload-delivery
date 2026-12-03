@@ -31,6 +31,12 @@ assert.ok(project.includes('PrivacyInfo.xcprivacy in Resources'));
 const info = await readFile(`${native}/Info.plist`, 'utf8');
 assert.ok(!info.includes('NSAllowsArbitraryLoads') && !info.includes('NSUserTrackingUsageDescription'));
 assert.ok(info.includes('<string>arm64</string>'));
+for (const key of ['UISupportedInterfaceOrientations', 'UISupportedInterfaceOrientations~ipad']) {
+  const orientations = info.match(new RegExp(`<key>${key}</key>\\s*<array>([\\s\\S]*?)</array>`))?.[1];
+  assert.ok(orientations, `Missing orientation configuration: ${key}`);
+  assert.deepEqual([...orientations.matchAll(/<string>(.*?)<\/string>/g)].map((match) => match[1]), ['UIInterfaceOrientationPortrait']);
+}
+assert.match(info, /<key>UIRequiresFullScreen<\/key>\s*<true\s*\/>/);
 const privacy = await readFile(`${native}/PrivacyInfo.xcprivacy`, 'utf8');
 assert.match(privacy, /NSPrivacyTracking<\/key>\s*<false\s*\/>/);
 assert.match(privacy, /NSPrivacyCollectedDataTypes<\/key>\s*<array\s*\/>/);
@@ -50,9 +56,19 @@ for (const file of files) {
   if (/\.(html|css|js)$/.test(file)) assert.ok(!built.toString().includes('http://127.0.0.1:5188'));
 }
 assert.ok(bytes < 5_000_000);
-const icon = await readFile(`${native}/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png`);
-assert.equal(icon.readUInt32BE(16), 1024); assert.equal(icon.readUInt32BE(20), 1024);
-assert.equal(icon[25], 2, 'App Store icon must be opaque RGB');
+const iconRoot = `${native}/Assets.xcassets/AppIcon.appiconset`;
+const iconCatalog = await json(`${iconRoot}/Contents.json`);
+assert.ok(iconCatalog.images.some((image: { size: string; platform: string }) => image.platform === 'ios' && image.size === '1024x1024'), 'App Store icon is required');
+for (const image of iconCatalog.images) {
+  assert.equal(path.basename(image.filename), image.filename);
+  const icon = await readFile(`${iconRoot}/${image.filename}`);
+  assert.equal(icon.subarray(0, 8).toString('hex'), '89504e470d0a1a0a');
+  const [width, height] = image.size.split('x').map(Number);
+  const scale = Number.parseFloat(image.scale ?? '1x');
+  assert.equal(icon.readUInt32BE(16), width * scale, `Icon width: ${image.filename}`);
+  assert.equal(icon.readUInt32BE(20), height * scale, `Icon height: ${image.filename}`);
+  assert.equal(icon[25], 2, `App icon must be opaque RGB: ${image.filename}`);
+}
 const report = { bundleId: config.appId, bytes, files: files.length, checks: 'PASS', nativeCompile: 'NOT RUN: requires macOS/Xcode', deviceTesting: 'NOT RUN' };
 await mkdir('artifacts', { recursive: true });
 await writeFile('artifacts/ios-package-validation.json', JSON.stringify(report, null, 2) + '\n');

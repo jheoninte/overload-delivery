@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { ROAD_START, type TerrainProfile, type TerrainRuntime } from '../physics/terrain';
 import type { StageConfig } from '../levels/stages';
 import { box, canvasTexture, grainTexture, materials as m, random, signTexture } from './materials';
+import { nativeBuild } from '../../platform/runtime';
 
 function ribbon(profile: TerrainProfile, z1: number, z2: number, yOffset: number, includeGaps = false): THREE.BufferGeometry {
   const terrainPoints = profile.points;
@@ -43,6 +44,30 @@ function earth(profile: TerrainProfile): THREE.Mesh {
 function mountainLayer(seed: number, color: string, z: number, height: number): THREE.Group {
   const group = new THREE.Group();
   const rng = random(seed);
+  if (nativeBuild) {
+    const base = new THREE.Color(color);
+    if (seed === 16) {
+      const ridge = new THREE.Shape(); ridge.moveTo(-100, -24);
+      ridge.lineTo(-100, height);
+      for (let x = -100; x < 320; x += 8) {
+        ridge.quadraticCurveTo(x + 4, height + 3 + Math.sin(x * .12) * 2, x + 8, height + Math.sin((x + 8) * .12) * 2);
+      }
+      ridge.lineTo(320, -24); ridge.closePath();
+      const hills = new THREE.Mesh(new THREE.ShapeGeometry(ridge), new THREE.MeshBasicMaterial({ color: '#79a991' }));
+      hills.position.z = z; group.add(hills); return group;
+    }
+    for (let x = -90; x < 320; x += 18) {
+      const peak = height + 2 + rng() * 3, width = 14 + rng() * 12;
+      const geometry = new THREE.ConeGeometry(width, peak + 24, 5, 1);
+      const mountain = new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({ color: base.clone().multiplyScalar(.9 + rng() * .2), roughness: 1, flatShading: true }));
+      mountain.position.set(x, (peak - 24) / 2, z - rng() * 5); mountain.rotation.y = rng() * 3; group.add(mountain);
+      if (seed === 5) {
+        const snow = new THREE.Mesh(new THREE.ConeGeometry(width * .24, (peak + 24) * .24, 5), new THREE.MeshStandardMaterial({ color: '#eaf4eb', roughness: 1, flatShading: true }));
+        snow.position.set(mountain.position.x, peak - (peak + 24) * .12 + .01, mountain.position.z); snow.rotation.y = mountain.rotation.y; group.add(snow);
+      }
+    }
+    return group;
+  }
   const points: THREE.Vector2[] = [new THREE.Vector2(-100, -10)];
   for (let x = -100; x <= 300; x += 6) points.push(new THREE.Vector2(x, height + rng() * 3 + Math.sin(x * 0.07) * 2));
   points.push(new THREE.Vector2(300, -10));
@@ -70,7 +95,7 @@ function forest(profile: TerrainProfile): THREE.Group {
       dummy.position.set(x + Math.sin(i) * layer * 0.055, y + height * (1.4 + layer * 0.55), z);
       dummy.scale.set(scale * (0.8 + rng() * 0.35), scale * 0.9, scale); dummy.rotation.y = rng() * Math.PI; dummy.updateMatrix();
       leaves.setMatrixAt(i * 3 + layer, dummy.matrix);
-      color.setHSL(0.4, 0.28 + rng() * 0.08, 0.15 + rng() * 0.1); leaves.setColorAt(i * 3 + layer, color);
+      color.setHSL(nativeBuild ? .23 + layer * .016 : .4, nativeBuild ? .42 : .28 + rng() * .08, nativeBuild ? .28 + layer * .055 + rng() * .07 : .15 + rng() * .1); leaves.setColorAt(i * 3 + layer, color);
     }
   }
   leaves.castShadow = trunks.castShadow = true;
@@ -88,9 +113,39 @@ function forest(profile: TerrainProfile): THREE.Group {
   group.add(leaves, trunks, shadows); return group;
 }
 
+/** Instanced rounded clouds and flowers add depth without per-petal draw calls. */
+function clouds(): THREE.Group {
+  const root = new THREE.Group(), rng = random(351), dummy = new THREE.Object3D();
+  const mesh = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 18, 12), new THREE.MeshStandardMaterial({ color: '#fff9ec', emissive: '#b6d1db', emissiveIntensity: .28, roughness: 1 }), 72);
+  for (let i = 0; i < 72; i++) {
+    const cluster = Math.floor(i / 6), lobe = i % 6;
+    dummy.position.set(-35 + cluster * 16 + lobe * 1.15, 2.5 + Math.sin(cluster * 7) + Math.sin(lobe * .7) * .7, -25 - cluster % 3 * 2);
+    dummy.scale.set(.9 + rng() * .6, .5 + rng() * .5, .6 + rng() * .5); dummy.updateMatrix(); mesh.setMatrixAt(i, dummy.matrix);
+  }
+  root.add(mesh); return root;
+}
+
+function flowers(profile: TerrainProfile): THREE.Group {
+  const root = new THREE.Group(), dummy = new THREE.Object3D(), rng = random(128);
+  const count = Math.ceil((profile.endX + 20) / 1.8);
+  const petals = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 5, 4), new THREE.MeshStandardMaterial({ color: '#fff2c6', roughness: 1 }), count * 5);
+  const centers = new THREE.InstancedMesh(new THREE.SphereGeometry(.045, 6, 4), m.brass, count);
+  for (let i = 0; i < count; i++) {
+    const x = -12 + i * 1.8 + rng(), y = profile.heightAt(x) + .16, z = i % 3 ? -2.1 - rng() * 1.3 : 4 + rng() * 5;
+    const visible = !profile.isGap(x);
+    dummy.position.set(x, visible ? y : -40, z); dummy.scale.setScalar(1); dummy.updateMatrix(); centers.setMatrixAt(i, dummy.matrix);
+    for (let p = 0; p < 5; p++) {
+      const angle = p * Math.PI * 2 / 5;
+      dummy.position.set(x + Math.cos(angle) * .065, visible ? y + Math.sin(angle) * .065 : -40, z);
+      dummy.scale.set(.06, .035, .025); dummy.rotation.z = angle; dummy.updateMatrix(); petals.setMatrixAt(i * 5 + p, dummy.matrix);
+    }
+  }
+  root.add(petals, centers); return root;
+}
+
 function depot(): THREE.Group {
   const root = new THREE.Group();
-  const wall = new THREE.MeshStandardMaterial({ color: '#a9b090', roughness: 0.95, map: grainTexture('wood') });
+  const wall = new THREE.MeshStandardMaterial({ color: nativeBuild ? '#e6b575' : '#a9b090', roughness: 0.95, map: grainTexture('wood') });
   box(root, 6.7, 3.8, 2.9, wall, -4.2, 1.9, -4.3, 0.035);
   for (let x = -7.4; x < -0.8; x += 0.42) box(root, 0.025, 3.5, 0.028, m.darkWood, x, 1.8, -2.83, 0);
   box(root, 2.25, 2.65, 0.08, m.darkWood, -2.65, 1.33, -2.75, 0.015);
@@ -103,6 +158,15 @@ function depot(): THREE.Group {
   box(root, 1.05, 0.045, 0.03, m.cream, -5.9, 2.1, -2.66, 0);
   const roofMat = new THREE.MeshStandardMaterial({ color: '#3a5049', roughness: 0.76, metalness: 0.1 });
   const roof = box(root, 7.2, 0.18, 3.65, roofMat, -4.2, 3.98, -4.1, 0.035); roof.rotation.x = -0.12;
+  if (nativeBuild) {
+    for (let x = -7.65; x < -.65; x += .56) {
+      const seam = box(root, .045, .07, 3.64, m.silver, x, 4.1, -4.1, .01); seam.rotation.x = -.12;
+    }
+    // Warm siding, sill and door lintel read as a timber workshop at phone scale.
+    box(root, 6.8, .22, .18, m.wood, -4.2, .4, -2.67, .025);
+    box(root, 2.6, .18, .24, m.wood, -2.65, 2.99, -2.57, .025);
+    for (const x of [-7.35, -.95]) box(root, .17, 3.8, .16, m.wood, x, 1.9, -2.7, .025);
+  }
   box(root, 7.2, 0.22, 0.16, m.cream, -4.2, 3.9, -2.32, 0.015);
   box(root, 2.8, 0.95, 0.13, new THREE.MeshBasicMaterial({ map: signTexture('OVERLOAD', 'MOUNTAIN DISPATCH') }), -4.2, 3.31, -2.61, 0.025);
   for (const x of [-6.8, -1.3]) {
@@ -160,12 +224,20 @@ export function createEnvironment(host: THREE.Scene, profile: TerrainRuntime, th
     construction: ['#9cbbba', '#d9d3ad', '#efdbab', '#b7b69c', '#9c9f82'],
     sunset: ['#a49bb4', '#e8b9a3', '#f8d8a0', '#c1a5a0', '#a69292'],
   }[theme]!;
+  if (nativeBuild && theme !== 'sunset') {
+    colors.splice(0, 5, '#5daee9', '#c6e7f1', '#f6edcf', '#9cc4cf', '#77a9a2');
+  }
   if (host.fog instanceof THREE.Fog) host.fog.color.set(colors[1]!);
   const distant = mountainLayer(5, colors[3]!, -38, -5);
   const middle = mountainLayer(16, colors[4]!, -22, -3);
   scene.add(distant, middle, forest(profile));
-  const road = new THREE.Mesh(ribbon(profile, -1.6, 1.6, 0), new THREE.MeshStandardMaterial({ color: '#aa9872', map: grainTexture('road'), roughness: 1, side: THREE.DoubleSide }));
-  const grass = new THREE.Mesh(ribbon(profile, -3, 2.2, -0.035), new THREE.MeshStandardMaterial({ color: '#76854d', roughness: 1, side: THREE.DoubleSide }));
+  if (nativeBuild) scene.add(clouds(), flowers(profile));
+  const road = new THREE.Mesh(ribbon(profile, -1.6, 1.6, 0), new THREE.MeshStandardMaterial({ color: nativeBuild ? '#e9c69a' : '#aa9872', map: grainTexture('road'), roughness: 1, side: THREE.DoubleSide }));
+  const grass = new THREE.Mesh(ribbon(profile, -3, 2.2, -0.035), new THREE.MeshStandardMaterial({ color: nativeBuild ? '#91a94e' : '#76854d', roughness: 1, side: THREE.DoubleSide }));
+  if (nativeBuild) {
+    const verge = new THREE.Mesh(ribbon(profile, 2.21, 24, -.06), new THREE.MeshStandardMaterial({ color: '#87a54c', roughness: 1, side: THREE.DoubleSide }));
+    verge.receiveShadow = true; scene.add(verge);
+  }
   const meadowGeometry = ribbon(profile, -25, -2.99, -0.07, true);
   const meadowPositions = meadowGeometry.getAttribute('position');
   for (let i = 0; i < meadowPositions.count; i += 2) {
@@ -173,7 +245,7 @@ export function createEnvironment(host: THREE.Scene, profile: TerrainRuntime, th
     meadowPositions.setY(i, terrainHeight(x) - 2.8 + Math.sin(x * 0.2) * 0.65);
   }
   meadowGeometry.computeVertexNormals();
-  const meadow = new THREE.Mesh(meadowGeometry, new THREE.MeshStandardMaterial({ color: '#809574', roughness: 1, side: THREE.DoubleSide }));
+  const meadow = new THREE.Mesh(meadowGeometry, new THREE.MeshStandardMaterial({ color: nativeBuild ? '#99ba65' : '#809574', roughness: 1, side: THREE.DoubleSide }));
   meadow.receiveShadow = true;
   road.receiveShadow = grass.receiveShadow = true;
   scene.add(earth(profile), meadow, grass, road, depot(), scatter(profile));

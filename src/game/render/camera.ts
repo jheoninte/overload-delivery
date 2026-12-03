@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import type { Sandbox } from '../physics/sandbox';
+import { nativeBuild } from '../../platform/runtime';
 
 export class Camera {
   readonly view = new THREE.OrthographicCamera(-12, 12, 8, -8, 0.1, 240);
@@ -27,7 +28,7 @@ export class Camera {
   reset(): void { this.x = this.width < 600 ? 1.9 : this.height < 500 ? 3.7 : 3; this.y = 0; this.scale = this.baseScale(); this.synchronize(); }
 
   private baseScale(): number {
-    return Math.min(this.width / (this.width < 600 ? 14.2 : 22), this.height / 11.5);
+    return Math.min(this.width / (this.width < 600 ? (nativeBuild ? 13.2 : 14.2) : 22), this.height / 11.5);
   }
 
   update(game: Sandbox, dt: number, kick = 0): void {
@@ -64,7 +65,7 @@ export class Camera {
   }
 
   get originX(): number { return this.width * (this.width < 600 ? 0.5 : 0.44); }
-  get originY(): number { return this.height * (this.width < 600 ? 0.64 : 0.72); }
+  get originY(): number { return this.height * (nativeBuild || this.width < 600 ? 0.64 : 0.72); }
 
   toScreen(x: number, y: number) {
     this.ray.set(x, y, 0).project(this.view);

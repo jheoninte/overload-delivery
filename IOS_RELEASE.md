@@ -10,7 +10,7 @@
 - iPhone/iPad, iOS 15 이상, 세로/가로 화면을 지원하도록 구성했다. 상태 표시줄을 숨기고 기존 안전 영역 처리가 짧은 가로 화면에서도 유지되도록 수정했다.
 - 네이티브 appStateChange와 document visibility/pagehide를 함께 처리한다. 비활성화 시 입력·화물 드래그·물리·렌더링·게임 소리를 멈춘다. 복귀 시 시간 누적을 버리고 사용자가 계속하기를 눌러야 주행을 재개한다. 첫 네이티브 실행에서도 앱 상태 확인 중에는 일시정지한다.
 - iOS 빌드와 네이티브 런타임은 Poki SDK를 로드/호출하지 않는다. `VITE_POKI_SDK=true`나 `?debug=1`로 네이티브 개발 무료 광고 보상을 켤 수 없다. 현재 네이티브 광고 SDK가 없으므로 되감기와 결과2배 광고 보상은 사용할 수 없다. 코인·업그레이드·15개 코스의 기존 정산 정책은 유지한다.
-- 기존 게임 로고를 재사용한 불투명 RGB 1024px 앱 아이콘과 런치 이미지, 앱 PrivacyInfo.xcprivacy, 런타임 라이선스를 추가했다. 개인정보처리방침과 고객 지원 링크를 앱 설정에 제공한다.
+- 사용자 제공 배송 상자 이미지의 iOS용 크기별 아이콘 16개(40~1024px)를 AppIcon asset catalog에 연결했다. 모두 불투명 RGB PNG이며 1024px App Store 아이콘을 포함한다. 런치 이미지는 기존 게임 로고를 유지한다. 앱 PrivacyInfo.xcprivacy, 런타임 라이선스, 설정의 개인정보처리방침과 고객 지원 링크를 제공한다.
 - npm 개발 도구 tar 의존성을 8.1.0으로 override했다. 설치 시 보고된 취약점을 해소했고 Capacitor 프로젝트 생성·sync가 이 버전으로 실행되었다.
 
 ## 재현 명령
@@ -29,7 +29,7 @@ npm run test:ios-browser
 
 브라우저 production 검증은 Chromium 모바일 크기에서 실행하며 WKWebView/실기기 검증이 아니다. 실제 앱은 패키지 내부 자원을 로드한다. 브라우저 offline 전환 테스트는 이미 로드한 게임의 조작을 확인하며 앱의 비행기 모드 첫 실행을 검증하지 않는다.
 
-아이콘을 재생성할 때만 `npm run ios:branding`을 사용한다. Chromium이 필요하고 생성물은 Xcode asset catalog에 보관한다.
+`npm run ios:branding`은 기존 게임 로고의 런치 이미지만 재생성한다(Chromium 필요). 사용자 제공 앱 아이콘은 덮어쓰지 않는다. 앱 아이콘 교체 시 `ios/App/App/Assets.xcassets/AppIcon.appiconset/`의 PNG와 `Contents.json`을 함께 갱신한다. `ios:check`는 catalog에 연결된 모든 아이콘의 실제 픽셀 크기와 불투명 RGB 형식을 검사한다.
 
 ## Mac에서 다음으로 할 일
 
@@ -54,7 +54,7 @@ xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release \
 ## 실기기 출시 게이트 — 모두 미검증
 
 - [ ] iPhone 최소 지원 OS/최신 OS 및 iPad에서 첫 실행, 적재·회전·브레이크·가속, 모든 15개 코스와 업그레이드 확인.
-- [ ] 노치/홈 인디케이터, 작은 화면, 가로·세로 전환, iPad 크기 변경, 7개 언어의 설정/정산/실패 창 확인.
+- [ ] 노치/홈 인디케이터, 작은 화면, iPhone/iPad 세로 방향 고정, 7개 언어의 설정/정산/실패 창 확인.
 - [ ] 홈 이동, 화면 잠금, 알림/제어 센터, 전화/오디오 중단, 빠른 반복 전환 후 입력 고착·물리 점프·중복 루프 없음.
 - [ ] 음소거 스위치/무음 모드, 이어폰·Bluetooth 전환, 앱 복귀 후 첫 사용자 입력으로 오디오 복구 및 실기기 청음.
 - [ ] 앱 강제 종료/재실행 및 새 빌드 덮어쓰기 후 코인·업그레이드·언어·소리 저장 유지. 브라우저 웹 저장은 새 앱으로 자동 이전되지 않는다.

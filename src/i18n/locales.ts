@@ -8,6 +8,8 @@ export const MESSAGES = {
   'Stage': ['Étape', 'Tappa', 'Strecke', 'Etapa', 'Bölüm', '코스'],
   'Garage': ['Garage', 'Officina', 'Werkstatt', 'Taller', 'Garaj', '정비실'],
   'Coins': ['Pièces', 'Monete', 'Münzen', 'Monedas', 'Altın', '코인'],
+  'On arrival': ["À l’arrivée", "All’arrivo", 'Bei Ankunft', 'Al llegar', 'Varışta', '도착 시'],
+  'Consolation': ['Compensation', 'Consolazione', 'Trostpreis', 'Compensación', 'Teselli', '위로금'],
   'Cargo': ['Colis', 'Carico', 'Ladung', 'Carga', 'Yük', '화물'],
   'Settings': ['Réglages', 'Impostazioni', 'Einstellungen', 'Ajustes', 'Ayarlar', '설정'],
   'Privacy policy': ['Confidentialité', 'Privacy', 'Datenschutz', 'Privacidad', 'Gizlilik', '개인정보처리방침'],

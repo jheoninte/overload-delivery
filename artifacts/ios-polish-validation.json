@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-03",
+  "target": "iOS local web package",
+  "build": "PASS: TypeScript and Vite iOS production build",
+  "nativeAssets": "PASS: capacitor copy ios and ios:check",
+  "browser": "PASS: 3 iOS package and polish tests",
+  "realDelivery": "PASS: pointer loading, ST01 driving, receipt and next-stage navigation",
+  "savedReceiptFixture": "PASS: 126-coin receipt, engine purchase, refresh and persisted level/balance",
+  "webEconomyRegression": "PASS: 2 existing browser tests",
+  "smoke": "PASS: load, 3-second idle, 6-second input; no reported console errors, exceptions or crashes",
+  "viewports": ["390x844", "375x667", "844x390", "768x1024"],
+  "uiLint": "PASS: no reported issues at the four tested viewports",
+  "visualReview": {
+    "reviewer": "/root/ios_visual_review",
+    "type": "independent static screenshot review",
+    "changesAfterReview": ["13.2m portrait camera", "landscape camera and shorter HUD expose wheels", "purchase and availability share a row"],
+    "finalScreenshotsInspectedBy": "primary agent"
+  },
+  "nativeCompile": "NOT RUN: requires macOS/Xcode",
+  "deviceTesting": "NOT RUN",
+  "evidence": ["ios-polish-loading.png", "ios-polish-delivery.png", "ios-polish-result-375.png", "ios-package-landscape.png"]
+}
